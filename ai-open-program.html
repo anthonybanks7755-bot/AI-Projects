@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Open Program — 50 Activities</title>
+<style>
+  :root {
+    --bg: #0a0f24;
+    --panel: #131a33;
+    --panel-2: #1a2247;
+    --text: #e7ecff;
+    --muted: #9aa6cf;
+    --brand: #7c8cff;
+    --brand-2: #5468ff;
+    --good: #34d399;
+    --bad: #f87171;
+    --warn: #fbbf24;
+    --border: #2a3360;
+    --shadow: 0 10px 30px rgba(0,0,0,0.35);
+    --sysdesign: #f472b6;
+    --puzzle: #fbbf24;
+    --project: #34d399;
+    --research: #60a5fa;
+    --presentation: #c084fc;
+    --discussion: #fb923c;
+    --reading: #818cf8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: linear-gradient(135deg, #0a0f24 0%, #0b1126 50%, #0a0a1a 100%); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; min-height: 100vh; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 28px 24px 80px; }
+  header.app { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 24px; flex-wrap: wrap; }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo-mark { width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; }
+  h1 { font-size: 22px; margin: 0; }
+  .sub { color: var(--muted); font-size: 13px; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px; box-shadow: var(--shadow); }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font-weight: 600; cursor: pointer; transition: all 0.15s; font-size: 14px; font-family: inherit; }
+  .btn:hover { transform: translateY(-1px); border-color: var(--brand); }
+  .btn.primary { background: linear-gradient(135deg, var(--brand), var(--brand-2)); border-color: transparent; }
+  .btn.ghost { background: transparent; }
+  .btn.danger { color: var(--bad); border-color: rgba(248,113,113,0.4); background: transparent; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid var(--border); background: var(--panel-2); letter-spacing: 0.3px; }
+  .pill.type-system_design { color: var(--sysdesign); border-color: rgba(244,114,182,0.35); }
+  .pill.type-puzzle { color: var(--puzzle); border-color: rgba(251,191,36,0.35); }
+  .pill.type-mini_project { color: var(--project); border-color: rgba(52,211,153,0.35); }
+  .pill.type-research { color: var(--research); border-color: rgba(96,165,250,0.35); }
+  .pill.type-presentation { color: var(--presentation); border-color: rgba(192,132,252,0.35); }
+  .pill.type-discussion { color: var(--discussion); border-color: rgba(251,146,60,0.35); }
+  .pill.type-reading { color: var(--reading); border-color: rgba(129,140,248,0.35); }
+  .pill.easy { color: #86efac; border-color: rgba(134,239,172,0.3); }
+  .pill.medium { color: #fbbf24; border-color: rgba(251,191,36,0.3); }
+  .pill.hard { color: #f87171; border-color: rgba(248,113,113,0.3); }
+  .pill.category { color: var(--brand); border-color: rgba(124,140,255,0.3); }
+  .progress-wrap { background: var(--panel-2); border-radius: 999px; height: 10px; overflow: hidden; border: 1px solid var(--border); }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, var(--brand), var(--brand-2)); width: 0%; transition: width 0.3s; }
+  .grid { display: grid; gap: 14px; }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  @media (max-width: 760px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } header.app { flex-direction: column; align-items: flex-start; } }
+  .stat { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .stat .label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+  .stat .value { font-size: 22px; font-weight: 800; margin-top: 4px; }
+  .item-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 26px; box-shadow: var(--shadow); }
+  .item-header { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
+  .item-title { font-size: 22px; line-height: 1.4; font-weight: 700; margin: 0 0 8px; }
+  .item-prompt { line-height: 1.65; color: var(--text); font-size: 15px; }
+  .item-prompt p { margin: 12px 0; }
+  .item-prompt strong { color: #fff; }
+  .scaffold { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin: 18px 0; }
+  .scaffold h4 { margin: 0 0 10px; font-size: 13px; color: var(--brand); text-transform: uppercase; letter-spacing: 1px; }
+  .scaffold ol { margin: 0; padding-left: 22px; color: var(--text); }
+  .scaffold li { margin: 6px 0; line-height: 1.5; }
+  .rubric { background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.25); border-radius: 12px; padding: 16px; margin: 18px 0; }
+  .rubric h4 { margin: 0 0 10px; font-size: 13px; color: var(--good); text-transform: uppercase; letter-spacing: 1px; }
+  .rubric ul { margin: 0; padding-left: 22px; color: var(--text); }
+  .rubric li { margin: 4px 0; line-height: 1.5; font-size: 14px; }
+  .resources { background: rgba(96,165,250,0.08); border: 1px solid rgba(96,165,250,0.25); border-radius: 12px; padding: 16px; margin: 18px 0; }
+  .resources h4 { margin: 0 0 10px; font-size: 13px; color: var(--research); text-transform: uppercase; letter-spacing: 1px; }
+  .resources .row-item { margin: 6px 0; font-size: 14px; line-height: 1.5; }
+  .resources .row-item strong { color: var(--research); }
+  textarea { width: 100%; min-height: 180px; padding: 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font-family: inherit; font-size: 14px; resize: vertical; line-height: 1.5; }
+  textarea:focus { outline: none; border-color: var(--brand); }
+  .nav-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; gap: 12px; flex-wrap: wrap; }
+  .jumper { display: flex; flex-wrap: wrap; gap: 6px; padding: 14px; background: var(--panel-2); border-radius: 12px; border: 1px solid var(--border); max-height: 240px; overflow-y: auto; }
+  .q-dot { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-size: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .q-dot:hover { border-color: var(--brand); color: var(--text); }
+  .q-dot.done { background: rgba(52,211,153,0.18); border-color: rgba(52,211,153,0.45); color: #86efac; }
+  .q-dot.partial { background: rgba(251,191,36,0.18); border-color: rgba(251,191,36,0.45); color: #fbbf24; }
+  .q-dot.skipped { background: rgba(154,166,207,0.15); border-color: rgba(154,166,207,0.3); }
+  .q-dot.current { background: var(--brand); border-color: var(--brand); color: white; }
+  .self-grade { display: flex; gap: 8px; margin: 14px 0; }
+  .self-grade button { flex: 1; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel); color: var(--text); cursor: pointer; font-weight: 700; font-size: 13px; font-family: inherit; }
+  .self-grade button.done { color: var(--good); border-color: rgba(52,211,153,0.4); }
+  .self-grade button.partial { color: var(--warn); border-color: rgba(251,191,36,0.4); }
+  .self-grade button.skipped { color: var(--muted); }
+  .self-grade button.selected { background: currentColor; color: var(--bg) !important; }
+  .hidden { display: none !important; }
+  .small { font-size: 12px; color: var(--muted); }
+  .intro-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 18px 0; }
+  .feat { padding: 14px; background: var(--panel-2); border-radius: 10px; border: 1px solid var(--border); }
+  .feat .feat-title { font-weight: 700; margin-bottom: 4px; font-size: 14px; }
+  .feat .feat-desc { font-size: 13px; color: var(--muted); }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  details { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin: 12px 0; }
+  details summary { cursor: pointer; font-weight: 600; color: var(--brand); font-size: 14px; }
+  details[open] summary { margin-bottom: 10px; }
+  details ul, details ol { margin: 6px 0; padding-left: 22px; line-height: 1.6; }
+  code { background: var(--panel-2); padding: 2px 6px; border-radius: 4px; font-size: 13px; color: #ffd479; border: 1px solid var(--border); }
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+  .filter-bar select { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; font-family: inherit; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ===== WELCOME ===== -->
+  <div id="screen-welcome">
+    <header class="app">
+      <div class="logo">
+        <div class="logo-mark">AI+</div>
+        <div>
+          <h1>AI Open Program</h1>
+          <div class="sub">50 activities · system design · puzzles · projects · research · discussion</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="panel">
+      <h2 style="margin-top:0">An open-ended program, not a multiple-choice test.</h2>
+      <p style="color:var(--muted); line-height:1.6">
+        This is a different kind of exam: 50 activities to stretch your AI thinking — designing systems for real business problems,
+        solving puzzles with math, building things (including with that Arduino you have lying around),
+        running mini research projects, making presentations, and discussing tough questions with other humans.
+        It's connected to <em>Artificial Intelligence: A Modern Approach (4e)</em> by Russell &amp; Norvig with specific chapter reads woven in.
+      </p>
+
+      <div class="intro-features">
+        <div class="feat"><div class="feat-title">🏗️ ~15 system design</div><div class="feat-desc">Business problems → propose AI architecture and explain your reasoning.</div></div>
+        <div class="feat"><div class="feat-title">🧩 ~10 puzzles</div><div class="feat-desc">Math, probability, algorithms, and data science — all AI-flavored.</div></div>
+        <div class="feat"><div class="feat-title">🔧 ~8 mini-projects</div><div class="feat-desc">Code, build, and play. Several use your Arduino.</div></div>
+        <div class="feat"><div class="feat-title">🔬 ~5 research tasks</div><div class="feat-desc">Use Consensus, Perplexity, semantic scholar to investigate.</div></div>
+        <div class="feat"><div class="feat-title">📊 ~4 presentation briefs</div><div class="feat-desc">Design slides for a specific audience and purpose.</div></div>
+        <div class="feat"><div class="feat-title">💬 ~5 discussion questions</div><div class="feat-desc">Hard, open-ended prompts to chew on with humans.</div></div>
+        <div class="feat"><div class="feat-title">📚 ~3 reading homeworks</div><div class="feat-desc">Chapter-based exercises from AIMA 4e.</div></div>
+        <div class="feat"><div class="feat-title">💾 Auto-save</div><div class="feat-desc">Your written responses save locally as you type.</div></div>
+      </div>
+
+      <div class="row" style="margin-top:20px">
+        <button class="btn primary" onclick="startProgram()">▶ Start program</button>
+        <button class="btn" onclick="resumeProgram()" id="resumeBtn">↩ Resume</button>
+        <button class="btn danger" onclick="resetEverything()">Reset all progress</button>
+      </div>
+      <div class="small" style="margin-top:10px" id="resumeInfo"></div>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <h3 style="margin-top:0">How this works</h3>
+      <p class="small" style="line-height:1.7">
+        Each activity is self-graded with three buttons: <strong style="color:var(--good)">Done</strong>,
+        <strong style="color:var(--warn)">Partial</strong>, or <strong style="color:var(--muted)">Skip</strong>.
+        For system-design and puzzle items, you write your answer in the text box and the page shows you a rubric
+        (what a great response covers). For projects, research tasks, and presentations, you go do the work elsewhere
+        and come back to log it. For discussions, the goal is to have the conversation — write notes from it here.
+      </p>
+      <p class="small" style="line-height:1.7">
+        <strong>AIMA reading refs</strong> use chapter/section numbers from <em>Artificial Intelligence: A Modern Approach, 4th Edition</em> (Russell &amp; Norvig).
+        They're not required to complete each activity — they go deeper on the theory.
+      </p>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <h3 style="margin-top:0">Activity types</h3>
+      <div class="legend" style="margin-top:8px">
+        <span><span class="swatch" style="background:var(--sysdesign)"></span>System design</span>
+        <span><span class="swatch" style="background:var(--puzzle)"></span>Puzzle</span>
+        <span><span class="swatch" style="background:var(--project)"></span>Mini-project</span>
+        <span><span class="swatch" style="background:var(--research)"></span>Research</span>
+        <span><span class="swatch" style="background:var(--presentation)"></span>Presentation</span>
+        <span><span class="swatch" style="background:var(--discussion)"></span>Discussion</span>
+        <span><span class="swatch" style="background:var(--reading)"></span>Reading</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ACTIVITY SCREEN ===== -->
+  <div id="screen-activity" class="hidden">
+    <header class="app">
+      <div class="logo">
+        <div class="logo-mark">AI+</div>
+        <div>
+          <h1 id="curCategory">—</h1>
+          <div class="sub" id="curProgressText">Activity 1 of 50</div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn ghost" onclick="backToWelcome()">← Home</button>
+        <button class="btn" onclick="showSummary()">Summary</button>
+      </div>
+    </header>
+
+    <div class="progress-wrap" style="margin-bottom:18px"><div class="progress-bar" id="progressBar"></div></div>
+
+    <div class="item-card" id="itemCard"></div>
+
+    <div class="panel" style="margin-top:16px">
+      <div class="row" style="justify-content:space-between; margin-bottom:10px">
+        <strong>Jump to activity</strong>
+        <div class="filter-bar">
+          <select id="filterType" onchange="renderJumper()">
+            <option value="all">All types</option>
+            <option value="system_design">System design</option>
+            <option value="puzzle">Puzzle</option>
+            <option value="mini_project">Mini-project</option>
+            <option value="research">Research</option>
+            <option value="presentation">Presentation</option>
+            <option value="discussion">Discussion</option>
+            <option value="reading">Reading</option>
+          </select>
+        </div>
+      </div>
+      <div class="jumper" id="qJumper"></div>
+      <div class="legend" style="margin-top:10px">
+        <span><span class="swatch" style="background:rgba(52,211,153,0.5)"></span>Done</span>
+        <span><span class="swatch" style="background:rgba(251,191,36,0.5)"></span>Partial</span>
+        <span><span class="swatch" style="background:rgba(154,166,207,0.4)"></span>Skipped</span>
+        <span><span class="swatch" style="background:var(--brand)"></span>Current</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SUMMARY SCREEN ===== -->
+  <div id="screen-summary" class="hidden">
+    <header class="app">
+      <div class="logo">
+        <div class="logo-mark">AI+</div>
+        <div>
+          <h1>Your progress</h1>
+          <div class="sub">Open-ended programs are about depth, not score — but here's where you stand</div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn" onclick="resumeProgram()">Continue</button>
+        <button class="btn ghost" onclick="backToWelcome()">Home</button>
+      </div>
+    </header>
+
+    <div class="panel">
+      <div class="grid grid-3">
+        <div class="stat"><div class="label">Done</div><div class="value" id="sumDone">0</div></div>
+        <div class="stat"><div class="label">Partial</div><div class="value" id="sumPartial">0</div></div>
+        <div class="stat"><div class="label">Untouched / skipped</div><div class="value" id="sumOpen">50</div></div>
+      </div>
+      <div style="margin-top:18px" class="progress-wrap"><div class="progress-bar" id="sumBar"></div></div>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <h3 style="margin-top:0">Breakdown by activity type</h3>
+      <div id="byType"></div>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <h3 style="margin-top:0">Next moves</h3>
+      <p class="small" style="line-height:1.7">
+        This program is meant to be revisited over weeks, not crammed in one sitting.
+        Aim for one system-design item per week, drop in for a puzzle when you have 20 minutes,
+        and queue the discussion questions for coffee chats. Treat the AIMA reading homeworks like a book club with yourself.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* =========================================================
+   50 ACTIVITIES
+   ========================================================= */
+const ACTIVITIES = [
+  // ==================== SYSTEM DESIGN (15) ====================
+  { id:1, type:"system_design", category:"Fraud detection", difficulty:"medium",
+    title:"Design a real-time fraud detection system for a fintech",
+    prompt:"<p>A fintech startup processes 5 million card transactions per day. They want to flag fraudulent transactions in under 200 ms. They have 18 months of historical transactions labeled fraud or legitimate, with 0.3% fraud rate.</p><p>Propose an end-to-end AI system architecture. What models, features, pipelines, and safeguards would you build? How would you handle the extreme class imbalance, drift over time, and adversarial behavior from fraudsters who adapt to the model?</p>",
+    scaffold:[
+      "Sketch the data pipeline: ingestion, feature store, online vs offline features.",
+      "Pick a primary model and justify (rules vs gradient boosting vs neural net vs ensemble).",
+      "How do you handle the 0.3% imbalance? (resampling, class weights, anomaly detection?)",
+      "What's the human-in-the-loop strategy for edge cases?",
+      "How do you monitor for drift and re-train as fraudsters evolve?",
+      "What metrics do you actually optimize? (Why not accuracy?)"
+    ],
+    rubric:[
+      "Mentions feature engineering (velocity features, location, device, time-of-day) and a feature store.",
+      "Picks a fast model (XGBoost or shallow NN) for low-latency scoring; possibly stacked with anomaly detector.",
+      "Addresses imbalance: weighted loss, SMOTE caution, isolation forests, or focal loss.",
+      "Designs both offline batch training and online evaluation pipeline.",
+      "Has explicit drift monitoring, scheduled retraining, and adversarial robustness.",
+      "Picks precision/recall, PR-AUC, $-weighted loss — not accuracy."
+    ],
+    resources:{aima:"Ch 12 (Quantifying Uncertainty), Ch 19 (Learning from Examples), Ch 20 (Probabilistic Models)", tools:["Feast/Tecton (feature store)","XGBoost/LightGBM","Kafka or Pulsar for streaming","Prometheus + Grafana for monitoring"]}
+  },
+  { id:2, type:"system_design", category:"Recommendations", difficulty:"medium",
+    title:"Design a personalized recommendation system for a streaming service",
+    prompt:"<p>A streaming service has 80 million users and 200,000 titles. They want better personalized recommendations on the homepage and post-play 'what to watch next' carousels. They currently use simple popularity-based recommendations.</p><p>Design the next-generation system. Consider cold start, exploration, the 'filter bubble' problem, and how you'll measure success.</p>",
+    scaffold:[
+      "Pick a retrieval + ranking architecture. Why two stages?",
+      "How do collaborative filtering, content-based, and learned embeddings each contribute?",
+      "What about cold-start users and cold-start titles?",
+      "How will you handle exploration vs exploitation in production?",
+      "What offline and online metrics will you use?",
+      "How do you guard against filter bubbles and content fatigue?"
+    ],
+    rubric:[
+      "Two-stage architecture: candidate retrieval (~1000 items) → reranking (~10 items).",
+      "Mixes collaborative filtering embeddings + content embeddings + recent context.",
+      "Cold-start: content-based for new items; demographic priors for new users.",
+      "Bandit/Thompson sampling or epsilon-greedy for exploration.",
+      "Offline: AUC/NDCG/Recall@K. Online: A/B test on engagement, retention, diversity.",
+      "Adds diversity/serendipity penalty in reranking; tracks long-term engagement, not just clicks."
+    ],
+    resources:{aima:"Ch 19 (Learning from Examples), Ch 21 (Deep Learning), Ch 22 (Reinforcement Learning) for bandits", tools:["Vector DB (Pinecone, FAISS)","Two-tower neural nets","Online bandit libraries"]}
+  },
+  { id:3, type:"system_design", category:"LLMs / RAG", difficulty:"medium",
+    title:"Design a RAG-powered customer support assistant for a SaaS",
+    prompt:"<p>A B2B SaaS has 30,000 customers, 4,000 help articles, and a private slackbot-style support channel. Support agents are overloaded. The company wants an AI assistant that customers and agents can talk to that answers questions accurately from the official help docs, escalates when unsure, and never hallucinates pricing or contract terms.</p><p>Design the system. What's your retrieval strategy, model choice, evaluation, and guardrails?</p>",
+    scaffold:[
+      "Lay out the ingestion pipeline for the 4,000 help articles (chunking, embeddings, metadata).",
+      "Pick an embedding model + vector DB. Why?",
+      "What retrieval strategy? (Dense, hybrid, re-ranking, query rewriting?)",
+      "How will you prevent hallucinations on legal/pricing topics?",
+      "When and how does the bot escalate to a human?",
+      "What does evaluation look like? Both offline and after production?"
+    ],
+    rubric:[
+      "Chunked ingestion with metadata (article ID, last updated, product area).",
+      "Hybrid retrieval (dense + BM25) and a reranker for top results.",
+      "LLM prompted to only cite retrieved chunks; refuses to answer if confidence low.",
+      "Hard-coded refusal/escalation for pricing, contracts, account changes.",
+      "Offline eval set of Q-A pairs; online: deflection rate, escalation rate, CSAT, hallucination audits.",
+      "Closes the loop: agents can correct answers; corrections feed re-evaluation."
+    ],
+    resources:{aima:"Ch 23 (NLP), Ch 24 (Deep Learning for NLP)", tools:["LangChain / LlamaIndex","Pinecone / Weaviate / pgvector","Cohere Rerank","Evaluation: Ragas, TruLens"]}
+  },
+  { id:4, type:"system_design", category:"Healthcare", difficulty:"hard",
+    title:"Design an AI medical triage assistant for an urgent-care chain",
+    prompt:"<p>An urgent-care chain wants an AI assistant that helps nurses triage walk-in patients faster. The system asks symptom questions, summarizes for the doctor, and suggests urgency level (ESI 1–5). It must be safe, explainable, and compliant with HIPAA. It must <em>never</em> replace clinical judgment — it's a support tool.</p><p>Design the system end-to-end. Address safety, bias, explainability, and how you would validate it before deployment.</p>",
+    scaffold:[
+      "What data do you need, and how do you handle PHI?",
+      "Pick model approach: rules + LLM, fine-tuned medical LLM, multi-stage hybrid?",
+      "How do you ensure the assistant defers to clinicians?",
+      "How will you audit for bias across demographic groups?",
+      "Explainability — what does the nurse see?",
+      "Validation, pilot, and rollback plan?"
+    ],
+    rubric:[
+      "Encrypted data flows, HIPAA compliance, on-prem or sovereign cloud.",
+      "Hybrid: medical-specific LLM + symptom checklists + escalation rules.",
+      "All suggestions are 'recommendations' with confidence; nurse must approve.",
+      "Per-demographic accuracy reporting; bias audit before/during deployment.",
+      "Shows why (which symptoms drove the urgency suggestion).",
+      "Pilot with retrospective data, then shadow mode, then staged rollout with monitoring + abort plan."
+    ],
+    resources:{aima:"Ch 27 (Philosophy, Ethics, Safety), Ch 19 (Learning from Examples)", tools:["BERT for healthcare (BioBERT, ClinicalBERT)","SHAP for explainability","Independent ethics review"]}
+  },
+  { id:5, type:"system_design", category:"Speech/NLP", difficulty:"medium",
+    title:"Design real-time meeting translation for video calls",
+    prompt:"<p>A multinational company wants live captions and translations on internal video calls — say between an English-speaking team in NYC and a Portuguese-speaking team in São Paulo. Caption latency under 1.5 s, translation latency under 2.5 s.</p><p>Design the pipeline. What models? What's the streaming architecture? How do you handle speaker overlap, jargon, and code-switching?</p>",
+    scaffold:[
+      "Audio pipeline: capture → VAD → ASR. Which models?",
+      "Translation: NMT model choice + how you handle context.",
+      "Streaming vs chunked — how do you keep latency low?",
+      "Speaker diarization?",
+      "How do you handle company-specific terminology (product names, jargon)?",
+      "Privacy and data residency?"
+    ],
+    rubric:[
+      "Voice activity detection → streaming ASR (Whisper-streaming or proprietary).",
+      "Sentence-level NMT with context (rolling window). Possibly LLM-based.",
+      "Partial hypothesis emission for live captions; finalize on sentence boundaries.",
+      "Diarization model tags speakers; UI shows who said what.",
+      "Custom vocabulary or LoRA-tuned model on company glossary.",
+      "Data residency: regional inference; ephemeral storage; consent management."
+    ],
+    resources:{aima:"Ch 23 (NLP), Ch 24 (Deep Learning for NLP)", tools:["Whisper / faster-whisper","NLLB / SeamlessM4T","WebRTC for streaming"]}
+  },
+  { id:6, type:"system_design", category:"Robotics / Vision", difficulty:"hard",
+    title:"Design a warehouse robot vision system for picking inventory",
+    prompt:"<p>A logistics company wants robots that can pick items from shelves in a warehouse with 50,000 SKUs. The robot has stereo cameras and a 6-DOF arm with a soft gripper. It must identify the right product, estimate its pose, plan a grasp, and avoid damaging adjacent items.</p><p>Design the perception + decision system. Address novel SKUs, lighting variation, and what happens when the robot is uncertain.</p>",
+    scaffold:[
+      "Perception pipeline: detection → segmentation → pose estimation.",
+      "How do you handle 50,000 SKUs and new items added weekly?",
+      "Grasp planning model choices.",
+      "Uncertainty handling: when does the robot stop and ask for help?",
+      "How do you continuously improve the model from real warehouse data?",
+      "Safety and fallback behaviors."
+    ],
+    rubric:[
+      "Pipeline: 2D detection (YOLO/DETR) → instance segmentation (Mask R-CNN) → 6-DOF pose (PoseCNN/learned).",
+      "SKU recognition uses metric learning / image embeddings; supports zero-shot addition.",
+      "Grasp planning: GraspNet or RL-trained policy.",
+      "Confidence threshold triggers human-in-the-loop or 'skip to next pick'.",
+      "Data flywheel: failed picks logged, labeled, retrained nightly.",
+      "Hard limits, force sensors, e-stop, safe trajectories around humans."
+    ],
+    resources:{aima:"Ch 25 (Computer Vision), Ch 26 (Robotics)", tools:["YOLOv8/v10, SAM","ROS for robot OS","Sim2Real (NVIDIA Isaac)"]}
+  },
+  { id:7, type:"system_design", category:"HR / Ethics", difficulty:"hard",
+    title:"Design an AI resume screener — without baking in historical bias",
+    prompt:"<p>An enterprise wants to use AI to triage 5,000 resumes per month for engineering roles. Past attempts have famously baked in bias against women and underrepresented groups. The company wants help — but legal and HR are nervous.</p><p>Design a system that's actually useful AND defensible. What would you build, and what would you absolutely refuse to build? Document your reasoning.</p>",
+    scaffold:[
+      "What's the use case scope (rank, score, filter, summarize)?",
+      "What inputs do you allow? What do you remove?",
+      "How do you measure and audit fairness across groups?",
+      "Human-in-the-loop: who has final say, and what do they see?",
+      "What's the appeal/explanation process for rejected candidates?",
+      "What are the lines you refuse to cross?"
+    ],
+    rubric:[
+      "Reframes the system as a 'summarizer and surfacer', not a 'reject button'.",
+      "Removes name, photo, address, gender, age signals; normalizes school/employer prestige.",
+      "Demographic parity AND equal opportunity tracked, with thresholds.",
+      "Recruiters get summary + similarity to job, NOT a final score; full human review for borderline.",
+      "Candidates can request why-not feedback (within legal constraints).",
+      "Refuses: opaque scoring, automatic rejection, training on illegal characteristics."
+    ],
+    resources:{aima:"Ch 27 (Philosophy, Ethics, Safety)", tools:["Fairness libs: Fairlearn, AIF360","Independent bias audit (EEOC compliance in US)","NYC Local Law 144 / EU AI Act compliance reviews"]}
+  },
+  { id:8, type:"system_design", category:"Autonomous systems", difficulty:"hard",
+    title:"Design the navigation stack for an autonomous delivery drone",
+    prompt:"<p>A startup builds delivery drones that fly packages 1–10 miles in suburban and light-urban airspace. The drone must handle obstacles, weather, GPS dropouts, and 'failsafe' return-to-base. Cargo is up to 5 lbs.</p><p>Design the autonomy stack: perception, localization, planning, control. Address edge cases (lost link, hailstorm, sudden obstacle, low battery).</p>",
+    scaffold:[
+      "Sensor suite: what sensors and why?",
+      "Perception architecture: detection, depth, semantic understanding.",
+      "Localization: GPS + IMU + VIO?",
+      "Path planning: global + local.",
+      "How do you handle failure modes? (lost GPS, lost link, low battery)",
+      "How do you validate safety before flying over real neighborhoods?"
+    ],
+    rubric:[
+      "Cameras + LiDAR (or stereo) + IMU + GPS + barometer + radar for weather.",
+      "End-to-end or modular perception with object detection + semantic segmentation.",
+      "Sensor fusion via Kalman filter / VIO when GPS weak.",
+      "Global A* / RRT* planner; local MPC controller.",
+      "Failsafes: RTH on link loss, geo-fenced 'safe to land' zones, emergency parachute.",
+      "Sim2Real testing, closed-course testing, gradual airspace permits, real-time monitoring."
+    ],
+    resources:{aima:"Ch 4 (Search in Complex Environments), Ch 25 (Computer Vision), Ch 26 (Robotics)", tools:["PX4/ArduPilot","ROS","DJI SDK or NVIDIA Isaac for sim"]}
+  },
+  { id:9, type:"system_design", category:"Agents", difficulty:"medium",
+    title:"Design a personal-task-management AI agent",
+    prompt:"<p>You want an AI agent that reads your inbox, calendar, and chat, identifies actionable tasks, drafts replies, schedules meetings, and surfaces a 'morning briefing'. Privacy matters — you don't want everything sent to a third party.</p><p>Design the agent. What model, what tools, what memory, what guardrails on autonomy?</p>",
+    scaffold:[
+      "What tools does the agent have access to, and what permissions?",
+      "Reasoning model: API LLM (Claude, GPT-4) vs on-device?",
+      "Memory: short-term context vs long-term notes?",
+      "What does it do autonomously vs ask permission?",
+      "How does it learn your preferences over time?",
+      "Privacy boundary: what stays local vs what gets sent to the cloud?"
+    ],
+    rubric:[
+      "Tools: read-only mail, calendar, chat; write requires confirmation.",
+      "Strong reasoning model + local embedding store for sensitive content.",
+      "Memory: episodic (today's actions) + semantic (your preferences).",
+      "Autonomous: tagging, summarizing, drafting. Human approval: sending, deleting, scheduling.",
+      "Feedback loop: user edits → updated preference vector or system prompt.",
+      "Local-first when possible; redact PII before any cloud call."
+    ],
+    resources:{aima:"Ch 2 (Intelligent Agents), Ch 11 (Automated Planning)", tools:["Claude Sonnet via MCP","Local embeddings (Sentence-Transformers)","LangGraph or custom agent loop"]}
+  },
+  { id:10, type:"system_design", category:"Content moderation", difficulty:"hard",
+    title:"Design a content moderation system for a social platform",
+    prompt:"<p>A growing social platform (100M monthly users) needs to moderate text, image, and video uploads at scale. Categories include hate speech, harassment, CSAM, terrorism, spam, and misinformation. Tradeoffs between false positives (over-removal, censorship) and false negatives (harm) are politically sensitive.</p><p>Design the moderation system. How do you handle the volume, the policy ambiguity, and the appeals process?</p>",
+    scaffold:[
+      "Multi-stage pipeline: what runs at upload time vs async vs human?",
+      "Model strategy per category — hard rules vs probabilistic.",
+      "How do you handle policy ambiguity (e.g. 'is this hate speech')?",
+      "Appeals process — for users AND for false positives.",
+      "Bias and political balance — how do you measure and protect against either side's complaint?",
+      "Transparency reporting — what do you publish?"
+    ],
+    rubric:[
+      "Real-time: hash matching (CSAM), profanity, clear spam. Async: ML for nuanced violations.",
+      "Strict rules for unambiguous categories; LLM + reviewer for nuanced ones.",
+      "Tiered policies with clear definitions; reviewers calibrated against gold standard.",
+      "Two-step appeal: automatic re-review then human; users get clear reasons.",
+      "Track per-group action rates; external audit; rotating reviewer pool.",
+      "Quarterly transparency report; action counts; appeal outcomes; methodology."
+    ],
+    resources:{aima:"Ch 27 (Philosophy, Ethics, Safety)", tools:["PhotoDNA","Perspective API","Hugging Face content models","Internal LLM with constitutional rules"]}
+  },
+  { id:11, type:"system_design", category:"Industrial IoT", difficulty:"medium",
+    title:"Design predictive maintenance for a factory floor",
+    prompt:"<p>A manufacturer has 200 machines (mostly motors and pumps) across 3 sites. Unexpected failures cost ~$50,000/day per machine in downtime. They've started instrumenting machines with vibration, temperature, and current sensors at 1 kHz.</p><p>Design a predictive maintenance system. How will you predict failures in time to prevent them, with limited labeled failure data?</p>",
+    scaffold:[
+      "Data architecture: edge vs cloud; what's processed where?",
+      "Feature engineering for vibration / temperature / current.",
+      "Modeling approach: supervised, unsupervised, or hybrid? Why?",
+      "How will you bootstrap with few labeled failures?",
+      "How is a 'failure prediction' delivered to the maintenance team?",
+      "How do you measure success in production?"
+    ],
+    rubric:[
+      "Edge: FFT and basic feature aggregation. Cloud: storage + training + monitoring.",
+      "Features: spectral peaks, RMS amplitude, kurtosis, temperature trend, current spikes.",
+      "Hybrid: anomaly detection (autoencoder, isolation forest) + supervised on labeled events.",
+      "Use weak labels from work orders; semi-supervised learning; transfer between similar machines.",
+      "Tickets in CMMS with severity, suggested action, time-to-failure estimate, explanation.",
+      "Track lead time, false alarm rate, prevented downtime $, OEE delta."
+    ],
+    resources:{aima:"Ch 12 (Quantifying Uncertainty), Ch 14 (Probabilistic Reasoning over Time)", tools:["Edge ML: TensorFlow Lite","Time-series: tsfresh, sktime","Vibration analysis libs"]}
+  },
+  { id:12, type:"system_design", category:"Developer tools", difficulty:"medium",
+    title:"Design an AI coding assistant for a developer tool company",
+    prompt:"<p>A developer-tools company wants to ship an AI coding assistant in their IDE. It needs to do inline completion (under 200 ms), chat with full repo context, refactor across multiple files, and run agentic tasks. Their users care deeply about privacy and don't want their code training a public model.</p><p>Design the architecture. Where do the models live, how does context work, and how do you balance speed, quality, and privacy?</p>",
+    scaffold:[
+      "Inline completion: model choice + context strategy + latency tricks.",
+      "Chat with repo: how do you provide context efficiently?",
+      "Multi-file refactor: agentic loop, planning, verification.",
+      "Privacy story: where does code go? Per-tenant deployments?",
+      "Eval: how do you measure quality without leaking customer code?",
+      "Versioning + rollback for the model."
+    ],
+    rubric:[
+      "Small fast model for completion (FIM-trained); speculative decoding; KV caching.",
+      "Repo indexing with embeddings; relevant-chunk retrieval; symbol-aware context.",
+      "Plan → act → verify loop with tests as the verifier; rollback on test failures.",
+      "Per-tenant cloud or BYOK; explicit opt-in for training; clear data residency.",
+      "Synthetic benchmarks; opt-in telemetry; A/B with consenting customers.",
+      "Versioned model deployments; feature flags; canary release."
+    ],
+    resources:{aima:"Ch 19 (Learning from Examples), Ch 11 (Automated Planning), Ch 24 (Deep Learning for NLP)", tools:["LangGraph / agent loops","Tree-sitter for code parsing","Embedding-based repo search"]}
+  },
+  { id:13, type:"system_design", category:"Legal NLP", difficulty:"hard",
+    title:"Design an AI assistant for legal contract review",
+    prompt:"<p>A law firm wants an AI tool that helps associates review commercial contracts. It should flag missing/non-standard clauses, compare against the firm's playbook, draft redlines, and produce a risk summary for the partner. Confidentiality is paramount; hallucinations are unacceptable.</p><p>Design the system. How do you keep it accurate, auditable, and useful to busy lawyers?</p>",
+    scaffold:[
+      "How do you ingest contracts of varying length and format?",
+      "Clause-level detection: how do you find and classify clauses?",
+      "Comparison to playbook: rule-based, retrieval, or LLM?",
+      "How do you minimize hallucinations on legal language?",
+      "What does the lawyer see, and how do they trust it?",
+      "Confidentiality: where is the model deployed?"
+    ],
+    rubric:[
+      "Robust ingestion: OCR for scans, normalization, structural parsing into clauses.",
+      "Clause classifier (fine-tuned legal LLM) + named-entity recognizer for parties/dates/$.",
+      "RAG against firm's playbook; per-clause retrieval; LLM produces redline suggestions with citations.",
+      "Strict instruction: 'only flag deviations from playbook X.Y'; explicit refusal of legal advice.",
+      "Side-by-side view with confidence, citations, and one-click acceptance/edit.",
+      "Private-cloud or on-prem; per-matter access controls; SOC2/ISO 27001."
+    ],
+    resources:{aima:"Ch 23 (NLP), Ch 24 (Deep Learning for NLP), Ch 27 (Ethics)", tools:["Domain-specific LLMs","Legal datasets (CUAD)","PDF/Word parsing libs"]}
+  },
+  { id:14, type:"system_design", category:"Forecasting", difficulty:"medium",
+    title:"Design demand forecasting for a retail chain",
+    prompt:"<p>A retail chain has 500 stores and 30,000 SKUs. They want store-SKU level demand forecasts for the next 28 days to drive replenishment. They currently use a single ARIMA per item per store — slow, wrong on new items, and ignores cross-effects.</p><p>Design a modern forecasting system. Handle hierarchies, seasonality, promotions, new items, and weather.</p>",
+    scaffold:[
+      "Pick a modeling approach: classical, ML, deep learning, or hybrid?",
+      "Hierarchies: SKU/category/store/region — coherent forecasts?",
+      "External features: promotions, weather, holidays.",
+      "New items with no history: cold start strategy?",
+      "Probabilistic forecasts: why and how?",
+      "How do you put this into production with daily refreshes?"
+    ],
+    rubric:[
+      "Tree-based (LightGBM) or deep models (NBEATS, Temporal Fusion Transformer).",
+      "Reconciliation across hierarchy (MinT, hierarchical models).",
+      "Features: promotion calendar, holidays, weather API, store metadata.",
+      "Cold start: similar-item embeddings; transfer learning from sibling items.",
+      "Quantile forecasts (P10/P50/P90) for safety-stock decisions.",
+      "Daily batch retrain; serve via warehouse or feature store; monitor MAPE/wMAPE."
+    ],
+    resources:{aima:"Ch 14 (Probabilistic Reasoning over Time), Ch 19 (Learning from Examples)", tools:["LightGBM, NBEATS, TFT","Darts, GluonTS","Prophet for baselines"]}
+  },
+  { id:15, type:"system_design", category:"EdTech", difficulty:"medium",
+    title:"Design an adaptive learning platform for K-12 math",
+    prompt:"<p>An edtech startup wants an adaptive math platform for grades 5–8 that personalizes practice to each student's mastery. It should diagnose where they are, pick the right next problem, give hints that scaffold without giving away the answer, and report progress to teachers.</p><p>Design the AI system. How do you model mastery, choose problems, generate hints, and avoid the 'just teach to the test' failure mode?</p>",
+    scaffold:[
+      "How do you model what a student knows? (Item Response Theory, BKT, DKT?)",
+      "Item selection: how do you pick the next problem?",
+      "Hint generation: rule-based, LLM, or template?",
+      "How do you avoid LLM hallucinations on math?",
+      "Teacher dashboard: what's useful, not noise?",
+      "Bias and engagement risks?"
+    ],
+    rubric:[
+      "Knowledge tracing (DKT or BKT) per skill; mastery thresholds.",
+      "Item selection: maximize information / mastery gain (active learning).",
+      "Hint generation: structured templates + LLM constrained to verified steps.",
+      "Math verifier (symbolic checker) validates LLM math; never show unchecked steps.",
+      "Dashboard: per-student mastery, time-on-task, struggle signals, suggested re-teach topics.",
+      "Engagement vs learning gain tracked separately; avoid dark patterns; bias audit by subgroup."
+    ],
+    resources:{aima:"Ch 19 (Learning from Examples), Ch 22 (Reinforcement Learning) for adaptive sequencing", tools:["pyBKT / DKT","SymPy for math verification","Knowledge graph for curriculum"]}
+  },
+
+  // ==================== PUZZLES (10) ====================
+  { id:16, type:"puzzle", category:"Probability / Bayes", difficulty:"medium",
+    title:"Medical test puzzle (the disease-prevalence trap)",
+    prompt:"<p>A disease affects 1 in 1,000 people. A test for it is 99% sensitive (true positive rate) and 95% specific (true negative rate). A random person tests positive.</p><p>What is the probability they actually have the disease? Show your reasoning.</p>",
+    scaffold:[
+      "Write out P(disease), P(positive | disease), P(positive | no disease).",
+      "Apply Bayes' theorem to compute P(disease | positive).",
+      "Sanity-check with a worked example of 100,000 people."
+    ],
+    rubric:[
+      "P(D) = 0.001, P(+|D) = 0.99, P(+|¬D) = 0.05",
+      "P(D|+) = (0.99 × 0.001) / (0.99 × 0.001 + 0.05 × 0.999)",
+      "≈ 0.000990 / 0.05094 ≈ 1.94%",
+      "Out of 100,000: ~100 have it (99 test positive), ~99,900 don't (~4,995 false positives). Hence ~99 / ~5,094 ≈ 1.94%.",
+      "Key insight: even a 99%-sensitive test produces mostly false positives when the disease is rare."
+    ],
+    resources:{aima:"Ch 12 (Quantifying Uncertainty) — sections on Bayes and naive Bayes", tools:[]}
+  },
+  { id:17, type:"puzzle", category:"Transformers / math", difficulty:"hard",
+    title:"Compute attention scores by hand",
+    prompt:"<p>You have a 3-token sequence with the following query, key, value vectors (d_k = 2):</p><p>Q1 = [1, 0], Q2 = [0, 1], Q3 = [1, 1]<br/>K1 = [1, 0], K2 = [0, 1], K3 = [1, 1]<br/>V1 = [1, 2], V2 = [3, 4], V3 = [5, 6]</p><p>Compute the output of self-attention for token 1 (i.e., what token 1 'sees'). Use scaled dot-product attention.</p>",
+    scaffold:[
+      "Compute Q1 · K_j for each j.",
+      "Scale by sqrt(d_k) = sqrt(2).",
+      "Apply softmax to get attention weights.",
+      "Compute weighted sum of V_j to get the output."
+    ],
+    rubric:[
+      "Q1·K1=1, Q1·K2=0, Q1·K3=1.",
+      "Scaled: 0.707, 0, 0.707.",
+      "Softmax: exp(0.707) ≈ 2.028, exp(0) = 1, exp(0.707) ≈ 2.028. Sum ≈ 5.056. Weights ≈ [0.401, 0.198, 0.401].",
+      "Output ≈ 0.401·[1,2] + 0.198·[3,4] + 0.401·[5,6] = [0.401+0.594+2.005, 0.802+0.792+2.406] ≈ [3.00, 4.00].",
+      "Notice: token 1 attends strongly to tokens with similar key direction (1 and 3)."
+    ],
+    resources:{aima:"Ch 24 (Deep Learning for NLP) — attention section", tools:["pen and paper","or NumPy to verify"]}
+  },
+  { id:18, type:"puzzle", category:"Loss functions", difficulty:"medium",
+    title:"Cross-entropy by hand",
+    prompt:"<p>A 3-class classifier outputs logits [2.0, 1.0, 0.1] for a single example whose true class is 0 (the first).</p><p>Compute (a) the softmax probabilities, (b) the cross-entropy loss for this example. Show your work.</p>",
+    scaffold:[
+      "Compute exp of each logit.",
+      "Divide by sum to get softmax probabilities.",
+      "Cross-entropy for one example = −log(prob of true class).",
+      "Bonus: compute the gradient with respect to logits (it's a famously clean formula)."
+    ],
+    rubric:[
+      "exp(2)=7.389, exp(1)=2.718, exp(0.1)=1.105. Sum = 11.212.",
+      "Softmax = [0.659, 0.242, 0.099].",
+      "Cross-entropy loss = −log(0.659) ≈ 0.417.",
+      "Gradient w.r.t. logits = softmax − one-hot = [0.659−1, 0.242, 0.099] = [−0.341, 0.242, 0.099].",
+      "Note: that clean gradient is why softmax + cross-entropy is the default for classification."
+    ],
+    resources:{aima:"Ch 19 (Learning from Examples), Ch 21 (Deep Learning)", tools:[]}
+  },
+  { id:19, type:"puzzle", category:"Algorithms / complexity", difficulty:"medium",
+    title:"Big-O of self-attention vs convolution",
+    prompt:"<p>For a sequence of length n with feature dimension d, what is the asymptotic time and space complexity of (a) standard self-attention, (b) a 1-D convolution with kernel size k? Explain when each becomes the bottleneck and what techniques exist to mitigate the attention cost.</p>",
+    scaffold:[
+      "Self-attention: cost of computing Q, K, V; the attention matrix; the output.",
+      "Convolution: per-position cost × number of positions.",
+      "Compare at n = 100, 1000, 100000.",
+      "List at least 3 techniques to reduce attention cost."
+    ],
+    rubric:[
+      "Self-attention: O(n² · d) time, O(n²) space for the attention matrix (+ O(n·d) for QKV).",
+      "1-D conv: O(n · k · d) time, O(n · d) space.",
+      "At small n, attention is cheap; as n grows, quadratic term dominates. Conv is linear in n.",
+      "Mitigations: sparse attention (Longformer, BigBird), linear attention (Performer), FlashAttention (IO-aware), state-space models (Mamba), retrieval instead of long context."
+    ],
+    resources:{aima:"Ch 24 (Deep Learning for NLP)", tools:[]}
+  },
+  { id:20, type:"puzzle", category:"Information theory", difficulty:"hard",
+    title:"KL divergence intuition",
+    prompt:"<p>Distribution P assigns probabilities [0.5, 0.3, 0.2] to three outcomes. Distribution Q assigns [0.4, 0.4, 0.2].</p><p>Compute (a) KL(P || Q) and (b) KL(Q || P). Explain in plain English why the two are different and what each one is saying.</p>",
+    scaffold:[
+      "KL(P||Q) = Σ P(i) · log(P(i) / Q(i)). Use natural log.",
+      "Compute term by term.",
+      "Repeat for KL(Q||P).",
+      "Interpret: when would you use one direction vs the other?"
+    ],
+    rubric:[
+      "KL(P||Q): 0.5·ln(0.5/0.4) + 0.3·ln(0.3/0.4) + 0.2·ln(0.2/0.2) = 0.5·0.223 − 0.3·0.288 + 0 ≈ 0.025.",
+      "KL(Q||P): 0.4·ln(0.4/0.5) + 0.4·ln(0.4/0.3) + 0.2·ln(0.2/0.2) ≈ −0.089 + 0.115 + 0 ≈ 0.026.",
+      "They're not equal: KL is asymmetric — KL(P||Q) penalizes Q for putting low probability where P is high.",
+      "Used in VAEs (force latent close to prior), in distillation (student approximates teacher), in PPO (limit policy drift)."
+    ],
+    resources:{aima:"Ch 20 (Learning Probabilistic Models)", tools:[]}
+  },
+  { id:21, type:"puzzle", category:"Data discipline", difficulty:"easy",
+    title:"Train/val/test math",
+    prompt:"<p>You have 50,000 labeled examples. You want a train/val/test split of 70/15/15. You also have a cleaner held-out 'gold' set of 1,500 examples you don't touch until final reporting. After training, you find your test set has a different class balance than train.</p><p>(a) How many examples in each split? (b) Why does the class-balance mismatch matter, and what would you do?</p>",
+    scaffold:[
+      "Compute the sizes.",
+      "Why does class imbalance between sets cause misleading metrics?",
+      "List 3 fixes (stratified split, resampling, evaluating per-class)."
+    ],
+    rubric:[
+      "Train 35,000 / Val 7,500 / Test 7,500 (and gold 1,500 untouched).",
+      "Mismatched balance can hugely inflate or deflate test scores — you may be measuring 'lucky' performance on the majority class.",
+      "Fixes: stratified split by class, report per-class metrics, evaluate on both your test set AND the gold set, optionally rebalance via weighting."
+    ],
+    resources:{aima:"Ch 19 (Learning from Examples)", tools:["scikit-learn StratifiedShuffleSplit"]}
+  },
+  { id:22, type:"puzzle", category:"Optimization", difficulty:"medium",
+    title:"One step of gradient descent — by hand",
+    prompt:"<p>You're fitting y = w·x with squared loss L(w) = ½(w·x − y)². Given the example x = 2, y = 6, and current weight w = 1, learning rate α = 0.1:</p><p>(a) Compute the prediction, (b) the loss, (c) the gradient ∂L/∂w, (d) the new weight after one gradient-descent step.</p>",
+    scaffold:[
+      "Prediction = w·x.",
+      "Loss = ½(prediction − y)².",
+      "Gradient = (prediction − y) · x.",
+      "New weight = w − α · gradient."
+    ],
+    rubric:[
+      "Prediction = 1·2 = 2.",
+      "Loss = ½(2 − 6)² = 8.",
+      "Gradient = (2 − 6) · 2 = −8.",
+      "New w = 1 − 0.1·(−8) = 1 + 0.8 = 1.8.",
+      "Note: we moved closer to the true value (w should be 3)."
+    ],
+    resources:{aima:"Ch 19 (Learning from Examples), Ch 21 (Deep Learning)", tools:[]}
+  },
+  { id:23, type:"puzzle", category:"Information theory", difficulty:"medium",
+    title:"Entropy of a fair vs biased coin",
+    prompt:"<p>Compute the Shannon entropy (in bits) of (a) a fair coin (P(heads)=0.5), (b) a heavily biased coin (P(heads)=0.99). What does each value mean in plain language? Why is the entropy of the fair coin the maximum for a 2-outcome distribution?</p>",
+    scaffold:[
+      "H = −Σ p_i · log2(p_i).",
+      "Compute both.",
+      "Interpret: what does 'bits of information' mean here?"
+    ],
+    rubric:[
+      "Fair: H = −(0.5·log2(0.5) + 0.5·log2(0.5)) = 1 bit.",
+      "Biased: H = −(0.99·log2(0.99) + 0.01·log2(0.01)) ≈ 0.081 bits.",
+      "Fair coin: 1 bit of uncertainty — you learn one bit by observing the flip.",
+      "Biased coin: almost no uncertainty; observing it tells you almost nothing new.",
+      "Maximum entropy of a 2-outcome distribution occurs at p=0.5 — that's information theory's definition of 'most uncertain'."
+    ],
+    resources:{aima:"Ch 20 (Learning Probabilistic Models)", tools:[]}
+  },
+  { id:24, type:"puzzle", category:"Metrics", difficulty:"easy",
+    title:"Confusion matrix arithmetic",
+    prompt:"<p>A binary classifier produces: 80 true positives, 20 false negatives, 30 false positives, 870 true negatives.</p><p>Compute accuracy, precision, recall, and F1. Then explain which metric you'd care most about if you were (a) a hospital flagging cancer cases, (b) a security tool flagging suspicious logins.</p>",
+    scaffold:[
+      "Total = 1000.",
+      "Accuracy = (TP+TN)/total.",
+      "Precision = TP/(TP+FP).",
+      "Recall = TP/(TP+FN).",
+      "F1 = 2·P·R / (P+R)."
+    ],
+    rubric:[
+      "Accuracy = (80+870)/1000 = 95.0%.",
+      "Precision = 80/(80+30) ≈ 72.7%.",
+      "Recall = 80/(80+20) = 80.0%.",
+      "F1 ≈ 76.2%.",
+      "Cancer flagging: maximize recall — false negatives are very costly (missed cancer).",
+      "Security logins: balance — too many false positives wastes analyst time, too few misses attacks. Often optimize F-beta or precision@recall=X."
+    ],
+    resources:{aima:"Ch 19 (Learning from Examples)", tools:[]}
+  },
+  { id:25, type:"puzzle", category:"Embeddings", difficulty:"medium",
+    title:"Cosine similarity and 'king − man + woman'",
+    prompt:"<p>Three word embeddings (simplified):<br/>king = [3, 1, 4]<br/>man = [2, 1, 2]<br/>woman = [2, 1, 4]</p><p>(a) Compute (king − man + woman). (b) If queen ≈ [3, 1, 6], compute cosine similarity between your result and queen. (c) Explain what this illustrates about word embeddings.</p>",
+    scaffold:[
+      "Vector arithmetic.",
+      "Cosine similarity = (A·B) / (||A|| · ||B||).",
+      "Interpret what the result means."
+    ],
+    rubric:[
+      "king − man + woman = [3−2+2, 1−1+1, 4−2+4] = [3, 1, 6].",
+      "Result equals queen exactly here.",
+      "Cosine similarity = 1.0 (perfect).",
+      "Illustrates that meaningful relationships (gender) are encoded as linear directions in embedding space — the famous 'analogy arithmetic' result. Real embeddings approximate this; rarely perfect."
+    ],
+    resources:{aima:"Ch 24 (Deep Learning for NLP)", tools:[]}
+  },
+
+  // ==================== MINI-PROJECTS (8) ====================
+  { id:26, type:"mini_project", category:"Arduino + ML", difficulty:"medium",
+    title:"Arduino sound-classifier LED 🔊",
+    prompt:"<p>Build something that listens through a microphone module and lights up different colored LEDs depending on whether it hears clapping vs talking vs silence. This is your gateway to embedded ML.</p><p>You can use TinyML / Edge Impulse to train a tiny model on your laptop, then deploy to the Arduino. Or, for the easy mode, use simple thresholds on amplitude + frequency.</p>",
+    scaffold:[
+      "Wire up the microphone module (e.g., MAX9814 or KY-038) and an RGB LED.",
+      "Easy path: read amplitude over a window; threshold to classify silent / loud / sustained.",
+      "Real ML path: collect ~50 samples of each class; train a model in Edge Impulse; deploy to Arduino.",
+      "Test it. Note false positives.",
+      "Reflect: what's the smallest model that worked? Where did it fail?"
+    ],
+    rubric:[
+      "Working hardware: LED reliably reflects detected sound class.",
+      "Code is documented; you can explain what each block does.",
+      "(Bonus) Model trained from data, not just thresholds.",
+      "Note your accuracy and failure modes — what fooled the classifier?"
+    ],
+    resources:{aima:"Ch 25 (Computer Vision) for general signal-classification ideas", tools:["Edge Impulse","Arduino IDE","tinyMLx course (Harvard)","Microphone module + RGB LED"]}
+  },
+  { id:27, type:"mini_project", category:"Arduino + IoT", difficulty:"medium",
+    title:"Arduino: temperature anomaly detector",
+    prompt:"<p>Wire a temperature sensor (DHT22 or DS18B20) to your Arduino. Log temperature once per minute. After a 1-hour calibration period, the device should flash a warning LED whenever the temperature deviates more than 3 standard deviations from the recent rolling mean.</p><p>This is your first 'streaming anomaly detection' system in hardware.</p>",
+    scaffold:[
+      "Read sensor every 60 s.",
+      "Maintain a rolling buffer (e.g., last 60 readings).",
+      "Compute rolling mean and standard deviation.",
+      "Trigger LED when |x − mean| > 3·std.",
+      "Bonus: log to SD card or send to your laptop via Serial."
+    ],
+    rubric:[
+      "Sensor reads accurately; rolling stats updated correctly.",
+      "Threshold logic correct; LED triggers only on real anomalies.",
+      "Reflection: how often did you get false positives? What confounding factors (sunlight, your hand) tripped it?",
+      "(Bonus) Logging or graphing the data."
+    ],
+    resources:{aima:"Ch 14 (Probabilistic Reasoning over Time)", tools:["DHT22 / DS18B20","Arduino","Python: matplotlib for offline graphing"]}
+  },
+  { id:28, type:"mini_project", category:"LLMs / RAG", difficulty:"medium",
+    title:"Build a personal-doc RAG chatbot",
+    prompt:"<p>Pick 20–50 of your own documents (notes, PDFs, articles you've saved). Build a small RAG system that lets you ask questions and get cited answers from your own knowledge base.</p><p>This is the most useful AI project for non-developers — and it teaches you everything about embeddings, chunking, and retrieval the hard way.</p>",
+    scaffold:[
+      "Set up environment (Python notebook, LangChain or LlamaIndex).",
+      "Load your docs; chunk them sensibly.",
+      "Embed chunks with an embedding model.",
+      "Store in a local vector DB (Chroma, FAISS).",
+      "Wire to an LLM (Claude/OpenAI API or local Ollama).",
+      "Test with 10 real questions about your own docs."
+    ],
+    rubric:[
+      "Working pipeline end-to-end; you can ask a question and get a cited answer.",
+      "Reflect on: chunk size choices, retrieval quality, hallucinations you noticed.",
+      "What 2 things would you change for v2?",
+      "(Bonus) Add a re-ranker; add hybrid search."
+    ],
+    resources:{aima:"Ch 24 (Deep Learning for NLP)", tools:["LlamaIndex / LangChain","Chroma or FAISS","Ollama for local LLMs","Claude API"]}
+  },
+  { id:29, type:"mini_project", category:"Vision", difficulty:"medium",
+    title:"Train a tiny image classifier in Colab",
+    prompt:"<p>Use Google Colab (free GPU) to fine-tune a pretrained model on a custom 3-class image dataset of your choice — e.g., your 3 favorite plants, 3 types of pasta, 3 family members (with consent).</p><p>Goal: hit 90%+ test accuracy and understand WHY it works.</p>",
+    scaffold:[
+      "Collect 50–100 images per class (phone photos are fine).",
+      "Use a pretrained ResNet or EfficientNet from PyTorch/HuggingFace.",
+      "Replace the final layer; fine-tune for 5–10 epochs.",
+      "Plot training curves; check for overfitting.",
+      "Test on truly held-out images you took separately.",
+      "Visualize errors — what fools the model?"
+    ],
+    rubric:[
+      "Working notebook; >85% accuracy on held-out set.",
+      "You can explain transfer learning + why fine-tuning works with so little data.",
+      "You diagnosed overfitting or data leakage (or showed you don't have any).",
+      "Error analysis: where did it fail and why?"
+    ],
+    resources:{aima:"Ch 21 (Deep Learning), Ch 25 (Computer Vision)", tools:["Google Colab (free)","PyTorch + torchvision","fast.ai (alternative)"]}
+  },
+  { id:30, type:"mini_project", category:"Agents", difficulty:"medium",
+    title:"Build a small agent with function calling",
+    prompt:"<p>Using your favorite LLM API, build a tiny agent that has 2–3 tools — e.g., a calculator, a web-search tool (or fake one), and a 'note-taking' tool that appends to a local file. Give it a goal like 'research my favorite city's weather this week and write me a one-paragraph summary'.</p><p>Watch how it plans, calls tools, and combines results.</p>",
+    scaffold:[
+      "Define your tools as JSON schemas (or use a framework).",
+      "Wire the LLM's function-calling output to actually invoke the tool.",
+      "Loop: send conversation + tool results back to the model until it stops calling tools.",
+      "Run a few tasks; observe failure modes.",
+      "Bonus: add a 'reflection' step after each tool call."
+    ],
+    rubric:[
+      "Working agent: tools fire, results return, model produces a final answer.",
+      "Reflect on: how many turns? Any infinite loops? Wrong tool selected?",
+      "What's the smallest goal that broke it?",
+      "(Bonus) Logging of the full trace so you can debug."
+    ],
+    resources:{aima:"Ch 2 (Intelligent Agents), Ch 11 (Automated Planning)", tools:["Anthropic / OpenAI function calling","LangGraph","Or DIY with a simple while loop"]}
+  },
+  { id:31, type:"mini_project", category:"NLP", difficulty:"easy",
+    title:"Sentiment analyzer from public data",
+    prompt:"<p>Use a public dataset (IMDB reviews, Twitter sentiment, Yelp reviews) to train a sentiment classifier. Compare: (a) bag-of-words + logistic regression, (b) a fine-tuned small transformer like DistilBERT.</p><p>Measure both accuracy and inference speed. Reflect on which would actually be useful in production.</p>",
+    scaffold:[
+      "Pick a dataset (IMDB or Twitter sentiment).",
+      "Train a classical baseline (TF-IDF + LR).",
+      "Fine-tune DistilBERT or similar via HuggingFace.",
+      "Compare accuracy AND latency.",
+      "Test both on out-of-distribution text (e.g., reviews of a totally different product)."
+    ],
+    rubric:[
+      "Both models trained and evaluated on a held-out test set.",
+      "Numbers reported clearly: accuracy, F1, inference time.",
+      "Reflection on tradeoffs: when would you actually deploy the simple model?",
+      "Out-of-distribution test — both models likely drop; you noticed and explained why."
+    ],
+    resources:{aima:"Ch 24 (Deep Learning for NLP)", tools:["scikit-learn","HuggingFace transformers","datasets library"]}
+  },
+  { id:32, type:"mini_project", category:"Productization", difficulty:"easy",
+    title:"Ship a Streamlit chatbot UI",
+    prompt:"<p>Take any of your earlier mini-projects (RAG, sentiment classifier, agent) and wrap it in a simple Streamlit (or Gradio) UI. Deploy it somewhere — Streamlit Cloud, HF Spaces, or just your laptop with a public tunnel.</p><p>Send the link to a friend and let them break it.</p>",
+    scaffold:[
+      "Pick a prior project to wrap.",
+      "Build a minimal Streamlit/Gradio UI.",
+      "Deploy publicly (or share via tunnel).",
+      "Get 2 people to test it.",
+      "Document what they tried that broke it."
+    ],
+    rubric:[
+      "Live URL you can share.",
+      "Reflection: what 'feels different' once non-technical users touch it?",
+      "List 3 things you'd change after their feedback.",
+      "(Bonus) Add basic rate limiting or auth."
+    ],
+    resources:{aima:"", tools:["Streamlit","Gradio","HuggingFace Spaces","Cloudflare Tunnel"]}
+  },
+  { id:33, type:"mini_project", category:"Arduino + Vision", difficulty:"hard",
+    title:"Arduino: gesture-controlled servo (via webcam)",
+    prompt:"<p>Use your laptop's webcam + Python (mediapipe or YOLO) to detect simple hand gestures. Send a signal over Serial to your Arduino to move a servo motor accordingly. Example: open hand → 0°, fist → 90°, point → 180°.</p><p>This is your first 'AI in the loop with hardware' project.</p>",
+    scaffold:[
+      "Set up MediaPipe Hands or a simple YOLO + classifier in Python.",
+      "Map detected gesture to a servo angle (0/90/180).",
+      "Send angle over Serial to Arduino.",
+      "Arduino reads angle and drives servo.",
+      "Test reliability. What's the latency?"
+    ],
+    rubric:[
+      "Working pipeline: hand visible → servo moves.",
+      "Reflect on latency end-to-end. What's the bottleneck (vision, Serial, servo)?",
+      "How would you make it more robust to bad lighting?",
+      "(Bonus) Add a 4th gesture or train your own."
+    ],
+    resources:{aima:"Ch 25 (Computer Vision), Ch 26 (Robotics)", tools:["MediaPipe Hands","OpenCV","Arduino + servo + jumper wires","PySerial"]}
+  },
+
+  // ==================== RESEARCH TASKS (5) ====================
+  { id:34, type:"research", category:"Alignment / RLHF", difficulty:"medium",
+    title:"Research: How well does RLHF actually work?",
+    prompt:"<p>Use Consensus, Perplexity, or Google Scholar to investigate: what does the recent literature say about the effectiveness and limits of RLHF for aligning LLMs? What are the major critiques (e.g., reward model overfitting, sycophancy, mode collapse) and what alternatives are being proposed (DPO, Constitutional AI, Process Reward Models)?</p><p>Produce a 1-page summary with at least 5 citations.</p>",
+    scaffold:[
+      "Spend 30–60 min searching.",
+      "Capture the main claims of 4–6 papers in your own words.",
+      "Note where authors disagree.",
+      "Form your own take in 2–3 sentences.",
+      "Cite properly with links."
+    ],
+    rubric:[
+      "5+ recent papers cited (post-2022).",
+      "Each summarized in 1–2 sentences.",
+      "Notes both the case for and against RLHF.",
+      "Mentions at least one alternative (DPO, Constitutional AI, PRMs).",
+      "Your own take is grounded, not just regurgitation."
+    ],
+    resources:{aima:"Ch 22 (Reinforcement Learning), Ch 27 (Philosophy, Ethics, Safety)", tools:["Consensus","Perplexity","Google Scholar","Semantic Scholar"]}
+  },
+  { id:35, type:"research", category:"LLM benchmarks", difficulty:"medium",
+    title:"Research: Comparing 3 LLM benchmarks",
+    prompt:"<p>Pick 3 widely used LLM benchmarks (e.g., MMLU, HumanEval, MT-Bench, ARC-Challenge, GPQA, IFEval, BBH). For each, document: what it actually tests, how the score is computed, known criticisms, and one specific case of 'benchmark gaming' or contamination.</p><p>Output: a clean 1-page comparison table + commentary.</p>",
+    scaffold:[
+      "Pick 3 benchmarks.",
+      "For each: definition, scoring, criticisms, contamination story.",
+      "Compare side-by-side in a table.",
+      "Top of page: your verdict — which is most useful and why?"
+    ],
+    rubric:[
+      "3 benchmarks, accurate descriptions.",
+      "Each has at least one documented criticism.",
+      "Mentions data contamination concerns.",
+      "Useful verdict at top, not just info-dump.",
+      "Sources cited."
+    ],
+    resources:{aima:"Ch 24 (Deep Learning for NLP)", tools:["Perplexity","Papers With Code","Hugging Face open LLM leaderboard"]}
+  },
+  { id:36, type:"research", category:"Architectures", difficulty:"hard",
+    title:"Research: The state of Mixture of Experts",
+    prompt:"<p>Investigate Mixture of Experts (MoE) in 2024–2025. Which major LLMs use it (or are rumored to)? What are the engineering challenges (load balancing, expert utilization, communication overhead)? What are the alternatives or refinements (sparse activation, MoE with shared experts, etc.)?</p><p>Output: a 1-page brief that an engineering manager could read in 5 minutes.</p>",
+    scaffold:[
+      "Identify which open models use MoE (Mixtral, DeepSeek-V2, Qwen-MoE, etc.).",
+      "List the engineering tradeoffs.",
+      "Mention recent papers on improvements.",
+      "Give one 'when MoE is worth it' and 'when it's not' takeaway."
+    ],
+    rubric:[
+      "Concrete models named.",
+      "Engineering challenges accurately summarized.",
+      "Improvements / variants mentioned (e.g., DeepSeek-style auxiliary-loss-free balancing).",
+      "Actionable verdict.",
+      "Sources cited."
+    ],
+    resources:{aima:"Ch 21 (Deep Learning)", tools:["Perplexity","arXiv","HuggingFace blog"]}
+  },
+  { id:37, type:"research", category:"Vector DBs", difficulty:"easy",
+    title:"Research: Compare 5 vector databases",
+    prompt:"<p>Compare 5 vector databases (e.g., Pinecone, Weaviate, pgvector, Qdrant, Milvus, Chroma, LanceDB). Build a comparison matrix on: hosting model (managed vs self-host), index types supported (HNSW, IVF, etc.), filtering capabilities, hybrid search, pricing/licensing, and known production users.</p><p>Output: a single comparison table + a recommendation for a startup with no DBA.</p>",
+    scaffold:[
+      "Pick 5.",
+      "Fill a comparison matrix.",
+      "Pick a winner for the 'startup with no DBA' scenario.",
+      "Note caveats."
+    ],
+    rubric:[
+      "5 vector DBs covered correctly.",
+      "Matrix is readable; columns make sense.",
+      "Recommendation justified by the criteria.",
+      "Honest about tradeoffs."
+    ],
+    resources:{aima:"", tools:["Vendor docs","Reddit r/LocalLLaMA","Hacker News threads"]}
+  },
+  { id:38, type:"research", category:"AI regulation", difficulty:"medium",
+    title:"Research: AI regulation across 3 jurisdictions",
+    prompt:"<p>Compare AI regulation in three jurisdictions (e.g., EU, US federal + state-level (NY/CA), and one of: UK, Canada, Brazil, Japan, China). For each: what laws/rules exist or are pending, how they tier or scope AI systems, and what compliance looks like in practice for a B2B SaaS using LLMs.</p><p>Output: a 1-page brief a non-lawyer founder can act on.</p>",
+    scaffold:[
+      "Pick the 3 jurisdictions.",
+      "Summarize: legal status, scope, key obligations.",
+      "Identify 3 practical compliance steps that apply across all of them.",
+      "Note differences in enforcement risk."
+    ],
+    rubric:[
+      "EU AI Act covered correctly (risk tiers).",
+      "US patchwork accurately characterized (no federal law; state laws growing).",
+      "Third jurisdiction summarized.",
+      "Practical, action-oriented advice.",
+      "Sources cited (and updated)."
+    ],
+    resources:{aima:"Ch 27 (Philosophy, Ethics, Safety)", tools:["Perplexity","Official regulator websites","IAPP"]}
+  },
+
+  // ==================== PRESENTATIONS (4) ====================
+  { id:39, type:"presentation", category:"Explainer", difficulty:"medium",
+    title:"Presentation: 'How LLMs work' — for a CEO",
+    prompt:"<p>Create a 10-slide deck explaining how large language models work, aimed at a non-technical CEO of a mid-sized company who is considering using LLMs in their product. Goal: by the end, they understand pre-training vs fine-tuning vs RAG, why hallucinations happen, what context windows are, and the cost/risk model — enough to ask their team smart questions.</p><p>Don't use jargon without defining it. Use one analogy per technical concept.</p>",
+    scaffold:[
+      "Slide 1: hook — why this matters for the CEO's business.",
+      "Slides 2–3: what an LLM actually is (autocomplete on steroids analogy).",
+      "Slides 4–5: pre-training / instruction tuning / RLHF.",
+      "Slides 6–7: hallucinations and RAG.",
+      "Slide 8: cost model (tokens, context windows).",
+      "Slide 9: 3 risks and how to mitigate.",
+      "Slide 10: 3 questions a CEO should ask their team."
+    ],
+    rubric:[
+      "Deck is shareable (link or file).",
+      "No undefined jargon.",
+      "At least 3 analogies that actually clarify.",
+      "Closes with action — what does the CEO do Monday morning?",
+      "(Bonus) An honest 'what LLMs can NOT do well' slide."
+    ],
+    resources:{aima:"Ch 24 (Deep Learning for NLP)", tools:["Slides / PowerPoint / Pitch","Or build a clean web page"]}
+  },
+  { id:40, type:"presentation", category:"Strategy", difficulty:"medium",
+    title:"Presentation: 'Why our company needs an AI strategy' — 5 slides",
+    prompt:"<p>Pretend you work at a company you know well (or invent one). Build a 5-slide pitch that you'd deliver to the executive team arguing for a formal AI strategy. Include opportunities, risks, capability gaps, a recommended starting investment, and what success looks like in 12 months.</p><p>Constraint: each slide has one big idea, max 15 words of text on the slide itself. The rest is speaker notes.</p>",
+    scaffold:[
+      "Slide 1: opportunity in one sentence + one stat.",
+      "Slide 2: risks of not acting.",
+      "Slide 3: capability gaps (people, data, infra).",
+      "Slide 4: proposed plan + starting investment.",
+      "Slide 5: 12-month success picture."
+    ],
+    rubric:[
+      "5 slides, sharp and quotable.",
+      "Real numbers, even if estimated.",
+      "Speaker notes are tight (1 paragraph each).",
+      "Closes with a specific ask, not a vague vision."
+    ],
+    resources:{aima:"", tools:["Slides / PowerPoint","Or build a clean PDF"]}
+  },
+  { id:41, type:"presentation", category:"Risk", difficulty:"medium",
+    title:"Presentation: 'AI risks for our industry' — 8 slides",
+    prompt:"<p>Pick an industry (healthcare, finance, education, retail, defense, etc.). Build an 8-slide deck on the specific AI risks for that industry, the regulatory environment, and a recommended risk-management framework. Audience: the company's risk committee.</p>",
+    scaffold:[
+      "Slide 1: snapshot — current AI use in the industry.",
+      "Slides 2–4: top 3 risks (privacy, bias, regulation, model risk, etc.).",
+      "Slide 5: regulatory landscape.",
+      "Slide 6: an incident case study from your industry.",
+      "Slide 7: proposed risk framework (governance, monitoring, escalation).",
+      "Slide 8: ask — what decisions the committee should make."
+    ],
+    rubric:[
+      "Industry-specific, not generic.",
+      "Real (or realistic) incident referenced.",
+      "Practical framework, not platitudes.",
+      "Clear asks at the end."
+    ],
+    resources:{aima:"Ch 27 (Philosophy, Ethics, Safety)", tools:["Slides","Recent news searches"]}
+  },
+  { id:42, type:"presentation", category:"Build vs Buy", difficulty:"medium",
+    title:"Presentation: 'Build vs buy AI capability' — 6 slides",
+    prompt:"<p>Make a 6-slide deck advising a CTO on whether to build a particular AI capability in-house or buy/integrate it from a vendor. Pick a specific capability (e.g., contract review, customer-support chatbot, recommendation engine, document OCR).</p><p>Use a clear framework: differentiation, cost, time-to-value, control, risk. Make a recommendation.</p>",
+    scaffold:[
+      "Slide 1: the capability and why it matters.",
+      "Slide 2: build pros/cons.",
+      "Slide 3: buy pros/cons.",
+      "Slide 4: 12-month cost comparison (rough numbers OK).",
+      "Slide 5: risk comparison.",
+      "Slide 6: recommendation + 90-day plan."
+    ],
+    rubric:[
+      "Specific capability chosen and well-scoped.",
+      "Honest pros/cons on both sides.",
+      "Cost model has actual numbers (estimates fine).",
+      "Recommendation has a 90-day plan, not just 'build it'."
+    ],
+    resources:{aima:"", tools:["Slides","Vendor pricing pages","Internal cost benchmarks (if available)"]}
+  },
+
+  // ==================== DISCUSSION (5) ====================
+  { id:43, type:"discussion", category:"Philosophy of AI", difficulty:"medium",
+    title:"Discussion: Will AGI happen, and what would it mean?",
+    prompt:"<p>Have a real conversation with at least one other person about AGI. Define it together (you'll find you disagree — that's the point). Discuss: do you think AGI is plausible within your lifetime? What would the economic, political, and personal impacts be? Where do your intuitions differ from the other person's, and why?</p><p>Notes go below. The goal is not to be right — it's to think clearly together.</p>",
+    scaffold:[
+      "Agree (or fail to agree) on a definition.",
+      "Discuss timelines and the evidence for each side.",
+      "Discuss impacts (labor, political, existential).",
+      "Note where you changed your mind, even a little.",
+      "Note where you remained convinced and what evidence would change your view."
+    ],
+    rubric:[
+      "Actually talked to a human (not just thought about it).",
+      "Notes capture both sides of the conversation.",
+      "Identifies at least one assumption you didn't realize you held.",
+      "Specific 'what would change my mind' falsifier."
+    ],
+    resources:{aima:"Ch 1 (Introduction), Ch 28 (The Future of AI)", tools:["A coffee shop","A patient friend"]}
+  },
+  { id:44, type:"discussion", category:"Ethics & law", difficulty:"hard",
+    title:"Discussion: Should AI have legal accountability?",
+    prompt:"<p>Discuss with someone: when an AI system causes harm — say, a self-driving car kills a pedestrian, or an AI doctor misdiagnoses someone — who is legally responsible? The user? The deployer? The developer? The model itself? The data provider?</p><p>Bring in real cases (Uber AV, COMPAS, Microsoft Tay) if you can.</p>",
+    scaffold:[
+      "Map current liability frameworks (product liability, malpractice).",
+      "Where does AI fit, where does it break the analogy?",
+      "Should AI ever be a 'legal person'?",
+      "What incentives does each liability allocation create?",
+      "What policy would you actually propose?"
+    ],
+    rubric:[
+      "Real case discussed.",
+      "Compared current legal models honestly.",
+      "Acknowledges the conflict between innovation and accountability.",
+      "Concrete proposal, not just hand-wringing."
+    ],
+    resources:{aima:"Ch 27 (Philosophy, Ethics, Safety)", tools:["A lawyer friend if you have one"]}
+  },
+  { id:45, type:"discussion", category:"Creative work", difficulty:"medium",
+    title:"Discussion: AI and creative work — replacement or augmentation?",
+    prompt:"<p>Pick a creative field (writing, illustration, music, photography, code, design) and discuss with someone in it (ideally): is AI replacing them, augmenting them, or something more nuanced? What's the difference between 'AI making slop' and 'AI making them better'? How should creative pricing and credit work?</p>",
+    scaffold:[
+      "Pick a field; find someone working in it.",
+      "Ask: how has your work changed in 2 years?",
+      "Where does AI genuinely help? Where does it hurt?",
+      "What policies (training data, opt-out, credit, pricing) do you both think are fair?",
+      "Notes."
+    ],
+    rubric:[
+      "Talked to a real practitioner.",
+      "Captured genuine nuance, not a hot take.",
+      "Identified the specific tasks AI helps vs hurts.",
+      "Has a clear personal stance now, with the reasons."
+    ],
+    resources:{aima:"Ch 27 (Philosophy, Ethics, Safety), Ch 28 (Future of AI)", tools:["A friend in a creative field"]}
+  },
+  { id:46, type:"discussion", category:"Privacy", difficulty:"medium",
+    title:"Discussion: Privacy vs personalization tradeoffs",
+    prompt:"<p>Personalized AI is incredible — and creepy. Discuss: how much data should AI assistants have about you? Where do you draw the line, and where does your conversation partner draw theirs? What's the difference between 'creepy' and 'useful' in your minds? Is there a principled framework?</p>",
+    scaffold:[
+      "List the data sources an assistant could use (email, calendar, browsing, location, health, finances).",
+      "For each: would you give it to a personal AI? A company AI? An ad-supported AI?",
+      "Why are some sources comfortable and others not?",
+      "Where do you both agree? Disagree?",
+      "Try to articulate a principle that explains your gut reactions."
+    ],
+    rubric:[
+      "Genuine conversation.",
+      "Honest about which data sources feel different and why.",
+      "Identified a principle (or honestly admitted you don't have one yet).",
+      "Notes specific scenarios that changed your view."
+    ],
+    resources:{aima:"Ch 27 (Philosophy, Ethics, Safety)", tools:["Anyone you trust"]}
+  },
+  { id:47, type:"discussion", category:"Open source AI", difficulty:"hard",
+    title:"Discussion: Open vs closed AI",
+    prompt:"<p>Discuss: should frontier AI models be open-source? The arguments range from 'democratizes the tech and enables safety research' to 'helps bad actors build dangerous things'. Llama and Mistral are open; OpenAI, Anthropic, and Google's flagships are closed. Where do you land, and how does your view shift as you imagine more capable models?</p>",
+    scaffold:[
+      "Lay out the strongest version of the 'open' argument.",
+      "Lay out the strongest version of the 'closed' argument.",
+      "What capabilities would change your view?",
+      "Is there a middle ground (gradual release, structured access)?",
+      "What policy would you propose?"
+    ],
+    rubric:[
+      "Steelmanned both sides.",
+      "Identified the specific capability that would shift you.",
+      "Discussed middle-ground options.",
+      "Has a defensible policy proposal, not a vibe."
+    ],
+    resources:{aima:"Ch 27 (Philosophy, Ethics, Safety), Ch 28 (Future of AI)", tools:["A nerd friend"]}
+  },
+
+  // ==================== READING (3) ====================
+  { id:48, type:"reading", category:"AIMA — Agents", difficulty:"medium",
+    title:"AIMA Ch 2 reading: Intelligent Agents",
+    prompt:"<p>Read AIMA 4e, Chapter 2 (sections 2.1–2.4). Then in your own words:</p><ol><li>Define the PEAS (Performance, Environment, Actuators, Sensors) framework and apply it to one modern AI system (e.g., a self-driving car, ChatGPT-with-tools, a recommendation engine, a Roomba).</li><li>Explain the 5 agent types Russell &amp; Norvig describe (simple reflex, model-based reflex, goal-based, utility-based, learning) and give a real-world example of each.</li><li>Which agent type best describes the latest tool-using LLMs, and where does the framework start to strain?</li></ol>",
+    scaffold:[
+      "Read sections 2.1–2.4.",
+      "PEAS for one system of your choice.",
+      "5 agent types + real examples.",
+      "Honest analysis of where the framework no longer fits today's LLMs."
+    ],
+    rubric:[
+      "PEAS applied correctly and specifically.",
+      "All 5 agent types explained in your own words.",
+      "Real examples, not just paraphrases of the textbook.",
+      "Thoughtful take on where the framework strains for modern systems."
+    ],
+    resources:{aima:"Ch 2 (Intelligent Agents), sections 2.1–2.4", tools:["AIMA 4e textbook"]}
+  },
+  { id:49, type:"reading", category:"AIMA — Probabilistic reasoning", difficulty:"hard",
+    title:"AIMA Ch 13 reading: Probabilistic reasoning",
+    prompt:"<p>Read AIMA 4e, Chapter 13 (focus on 13.1–13.4). Then:</p><ol><li>Construct a Bayesian network for a small real-life problem of your own (e.g., 'is my packet lost', 'is my plant dying', 'should I take an umbrella'). Show conditional probability tables.</li><li>Compute one inference query exactly by hand.</li><li>Reflect: where would this approach beat a neural net? Where would it lose?</li></ol>",
+    scaffold:[
+      "Pick a small domain with ≤ 5 variables.",
+      "Draw the DAG.",
+      "Write CPTs (rough numbers OK).",
+      "Run one inference query.",
+      "Compare conceptually to a neural net approach."
+    ],
+    rubric:[
+      "Valid Bayes net with sensible dependencies.",
+      "CPTs are coherent.",
+      "Inference computation shown step by step.",
+      "Genuine comparison to neural-net alternatives, including when interpretability matters."
+    ],
+    resources:{aima:"Ch 13 (Probabilistic Reasoning), sections 13.1–13.4", tools:["pen and paper","or pgmpy in Python"]}
+  },
+  { id:50, type:"reading", category:"AIMA — Deep Learning", difficulty:"medium",
+    title:"AIMA Ch 21 reading: Deep learning",
+    prompt:"<p>Read AIMA 4e, Chapter 21 (focus on 21.1–21.5). Then:</p><ol><li>Compare the classical view of neural networks (universal function approximators, vanishing gradients, careful hyperparameter tuning) with how today's frontier LLMs are actually trained (scale, RLHF, mixture of experts).</li><li>Identify which of the 'classical concerns' have been solved (or sidestepped) and which still bite.</li><li>One paragraph: what would you teach someone today that AIMA Ch 21 doesn't fully cover?</li></ol>",
+    scaffold:[
+      "Read sections 21.1–21.5.",
+      "Comparison table: classical view vs frontier practice.",
+      "Solved / sidestepped / still-a-problem categorization.",
+      "What's missing? (RLHF specifics, MoE, scaling laws, modern alignment techniques)."
+    ],
+    rubric:[
+      "Honest comparison — neither dismisses the classical view nor over-hypes the new.",
+      "Specific solved/sidestepped/open issues identified.",
+      "Clear take on what's missing from the book.",
+      "Demonstrates you actually read the chapter."
+    ],
+    resources:{aima:"Ch 21 (Deep Learning), sections 21.1–21.5", tools:["AIMA 4e textbook","Recent blog posts to compare against"]}
+  }
+];
+
+/* =========================================================
+   APP
+   ========================================================= */
+const STORAGE = "ai-open-program-v1";
+let state = {
+  idx: 0,
+  notes: {},       // id -> textarea contents
+  grades: {},      // id -> "done" | "partial" | "skipped"
+  started: false,
+  startedAt: null,
+};
+
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORAGE) || "{}");
+    state = Object.assign(state, s);
+  } catch(e) {}
+}
+function saveState() { localStorage.setItem(STORAGE, JSON.stringify(state)); }
+
+function resetEverything() {
+  if (!confirm("Reset all progress on the open program?")) return;
+  localStorage.removeItem(STORAGE);
+  state = { idx:0, notes:{}, grades:{}, started:false, startedAt:null };
+  updateResumeInfo();
+  backToWelcome();
+}
+
+function showScreen(id) {
+  ["screen-welcome","screen-activity","screen-summary"].forEach(s => document.getElementById(s).classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+function backToWelcome() { showScreen("screen-welcome"); updateResumeInfo(); }
+function startProgram() {
+  if (state.started && Object.keys(state.grades).length > 0) {
+    if (!confirm("You have saved progress. Start fresh and erase it?")) { resumeProgram(); return; }
+  }
+  state = { idx:0, notes:{}, grades:{}, started:true, startedAt:Date.now() };
+  saveState();
+  showScreen("screen-activity");
+  renderItem();
+}
+function resumeProgram() {
+  state.started = true;
+  saveState();
+  showScreen("screen-activity");
+  renderItem();
+}
+function showSummary() { showScreen("screen-summary"); renderSummary(); }
+
+function updateResumeInfo() {
+  const info = document.getElementById("resumeInfo");
+  const btn = document.getElementById("resumeBtn");
+  const graded = Object.keys(state.grades).length;
+  const noted = Object.keys(state.notes).filter(k => (state.notes[k]||"").trim().length>0).length;
+  if (graded > 0 || noted > 0) {
+    info.innerHTML = `Saved progress: <strong>${graded}/50</strong> activities self-graded · ${noted} have notes.`;
+    btn.style.display = "";
+  } else {
+    info.innerHTML = "";
+    btn.style.display = "none";
+  }
+}
+
+function typeLabel(t) {
+  return { system_design:"System design", puzzle:"Puzzle", mini_project:"Mini-project",
+           research:"Research", presentation:"Presentation", discussion:"Discussion", reading:"Reading" }[t] || t;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function renderItem() {
+  const a = ACTIVITIES[state.idx];
+  document.getElementById("curCategory").textContent = a.category;
+  document.getElementById("curProgressText").textContent = `Activity ${state.idx+1} of ${ACTIVITIES.length} · ${typeLabel(a.type)}`;
+
+  let html = `
+    <div class="item-header">
+      <span class="pill type-${a.type}">${typeLabel(a.type).toUpperCase()}</span>
+      <span class="pill ${a.difficulty}">${a.difficulty.charAt(0).toUpperCase()+a.difficulty.slice(1)}</span>
+      <span class="pill category">${escapeHtml(a.category)}</span>
+    </div>
+    <h2 class="item-title">${escapeHtml(a.title)}</h2>
+    <div class="item-prompt">${a.prompt}</div>
+  `;
+
+  if (a.scaffold && a.scaffold.length) {
+    html += `<details open><summary>📋 Scaffolding — sub-steps to think through</summary><ol>${a.scaffold.map(s=>`<li>${escapeHtml(s)}</li>`).join("")}</ol></details>`;
+  }
+
+  html += `<div style="margin-top:18px"><strong>Your response / notes</strong></div>
+    <textarea id="notesArea" placeholder="Write your design, your worked solution, your reflections, or your notes from the discussion / project / research..."></textarea>`;
+
+  html += `<div class="self-grade">
+    <button class="done" onclick="grade('done')">✓ Done</button>
+    <button class="partial" onclick="grade('partial')">≈ Partial</button>
+    <button class="skipped" onclick="grade('skipped')">— Skip</button>
+  </div>`;
+
+  if (a.rubric && a.rubric.length) {
+    html += `<details><summary>✅ Rubric — what a great response covers (peek after you try)</summary><ul>${a.rubric.map(r=>`<li>${escapeHtml(r)}</li>`).join("")}</ul></details>`;
+  }
+
+  if (a.resources && (a.resources.aima || (a.resources.tools && a.resources.tools.length))) {
+    html += `<div class="resources"><h4>📚 Going deeper</h4>`;
+    if (a.resources.aima) html += `<div class="row-item"><strong>AIMA 4e:</strong> ${escapeHtml(a.resources.aima)}</div>`;
+    if (a.resources.tools && a.resources.tools.length) html += `<div class="row-item"><strong>Tools / refs:</strong> ${a.resources.tools.map(escapeHtml).join(" · ")}</div>`;
+    html += `</div>`;
+  }
+
+  html += `<div class="nav-bar">
+    <button class="btn" onclick="prev()" ${state.idx===0?'disabled':''}>← Previous</button>
+    <div class="small" id="progressCount">—</div>
+    <button class="btn primary" onclick="next()">${state.idx===ACTIVITIES.length-1?'Done →':'Next →'}</button>
+  </div>`;
+
+  document.getElementById("itemCard").innerHTML = html;
+
+  // hydrate textarea
+  const ta = document.getElementById("notesArea");
+  ta.value = state.notes[a.id] || "";
+  ta.oninput = () => { state.notes[a.id] = ta.value; saveState(); };
+
+  // mark current grade button
+  const cur = state.grades[a.id];
+  if (cur) {
+    document.querySelectorAll(".self-grade button").forEach(b => {
+      if (b.classList.contains(cur)) b.classList.add("selected");
+    });
+  }
+
+  updateProgress();
+  renderJumper();
+}
+
+function grade(g) {
+  const a = ACTIVITIES[state.idx];
+  state.grades[a.id] = g;
+  saveState();
+  renderItem();
+  // small UX: auto-advance after grading except on last item
+  if (state.idx < ACTIVITIES.length - 1) {
+    setTimeout(() => { state.idx++; saveState(); renderItem(); }, 400);
+  }
+}
+
+function next() { if (state.idx < ACTIVITIES.length - 1) { state.idx++; saveState(); renderItem(); } else { showSummary(); } }
+function prev() { if (state.idx > 0) { state.idx--; saveState(); renderItem(); } }
+function jumpTo(i) { state.idx = i; saveState(); renderItem(); }
+
+function updateProgress() {
+  const done = Object.values(state.grades).filter(g => g === "done").length;
+  const partial = Object.values(state.grades).filter(g => g === "partial").length;
+  const pct = ((done + 0.5*partial) / ACTIVITIES.length) * 100;
+  document.getElementById("progressBar").style.width = pct + "%";
+  const pc = document.getElementById("progressCount");
+  if (pc) pc.textContent = `${done} done · ${partial} partial · ${Object.keys(state.grades).length}/50 graded`;
+}
+
+function renderJumper() {
+  const wrap = document.getElementById("qJumper");
+  if (!wrap) return;
+  wrap.innerHTML = "";
+  const filter = document.getElementById("filterType").value;
+  ACTIVITIES.forEach((a, i) => {
+    if (filter !== "all" && a.type !== filter) return;
+    const d = document.createElement("button");
+    d.className = "q-dot";
+    const g = state.grades[a.id];
+    if (g === "done") d.classList.add("done");
+    else if (g === "partial") d.classList.add("partial");
+    else if (g === "skipped") d.classList.add("skipped");
+    if (i === state.idx) d.classList.add("current");
+    d.textContent = String(i+1);
+    d.title = `${typeLabel(a.type)} · ${a.title}`;
+    d.onclick = () => jumpTo(i);
+    wrap.appendChild(d);
+  });
+}
+
+function renderSummary() {
+  const done = Object.values(state.grades).filter(g => g === "done").length;
+  const partial = Object.values(state.grades).filter(g => g === "partial").length;
+  const open = ACTIVITIES.length - done - partial;
+  document.getElementById("sumDone").textContent = done;
+  document.getElementById("sumPartial").textContent = partial;
+  document.getElementById("sumOpen").textContent = open;
+  const pct = ((done + 0.5*partial) / ACTIVITIES.length) * 100;
+  document.getElementById("sumBar").style.width = pct + "%";
+
+  // By type
+  const types = ["system_design","puzzle","mini_project","research","presentation","discussion","reading"];
+  const bt = document.getElementById("byType");
+  bt.innerHTML = "";
+  types.forEach(t => {
+    const items = ACTIVITIES.filter(a => a.type === t);
+    const d = items.filter(a => state.grades[a.id] === "done").length;
+    const p = items.filter(a => state.grades[a.id] === "partial").length;
+    const pctType = items.length > 0 ? ((d + 0.5*p) / items.length) * 100 : 0;
+    const row = document.createElement("div");
+    row.className = "stat";
+    row.style.marginBottom = "10px";
+    row.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div><span class="pill type-${t}">${typeLabel(t)}</span> <span class="small">${d} done · ${p} partial · ${items.length - d - p} open</span></div>
+      <div style="flex:1;min-width:120px"><div class="progress-wrap" style="height:7px"><div class="progress-bar" style="width:${pctType}%"></div></div></div>
+      <strong style="min-width:50px;text-align:right">${Math.round(pctType)}%</strong>
+    </div>`;
+    bt.appendChild(row);
+  });
+}
+
+loadState();
+updateResumeInfo();
+</script>
+</body>
+</html>

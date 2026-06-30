@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Flashcards — Study Set</title>
+<style>
+  :root {
+    --bg: #0d1226;
+    --panel: #161e3d;
+    --panel-2: #1d2750;
+    --text: #eaeeff;
+    --muted: #98a1cf;
+    --brand: #8b9cff;
+    --brand-2: #5d72ff;
+    --good: #34d399;
+    --bad: #f87171;
+    --warn: #fbbf24;
+    --border: #2d3866;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; min-height: 100vh; background: linear-gradient(135deg, #0a0f24, #0e1330, #0a0a1a); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 28px 22px 60px; }
+  header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; flex-wrap: wrap; gap: 12px; }
+  .title { display: flex; gap: 12px; align-items: center; }
+  .badge { width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); display: flex; align-items: center; justify-content: center; font-weight: 800; }
+  h1 { margin: 0; font-size: 22px; }
+  .sub { color: var(--muted); font-size: 13px; }
+  .toolbar { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+  .toolbar select, .toolbar button { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; font-size: 13px; cursor: pointer; font-family: inherit; }
+  .toolbar select:hover, .toolbar button:hover { border-color: var(--brand); }
+  .toolbar .stat { color: var(--muted); font-size: 13px; margin-left: auto; }
+  .card-stage { perspective: 1500px; margin-bottom: 18px; }
+  .card { position: relative; width: 100%; min-height: 360px; cursor: pointer; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+  .card.flipped { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 18px; padding: 36px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; box-shadow: 0 16px 36px rgba(0,0,0,0.45); border: 1px solid var(--border); }
+  .face.front { background: linear-gradient(135deg, var(--panel), var(--panel-2)); }
+  .face.back { background: linear-gradient(135deg, #1a234a, #0f1633); transform: rotateY(180deg); }
+  .face .label { position: absolute; top: 16px; left: 20px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .face .pillpill { position: absolute; top: 16px; right: 20px; font-size: 11px; padding: 4px 10px; border-radius: 999px; background: rgba(139,156,255,0.15); border: 1px solid rgba(139,156,255,0.3); color: var(--brand); }
+  .face .content { font-size: 22px; font-weight: 600; line-height: 1.4; max-width: 700px; }
+  .face .small { font-size: 14px; color: var(--muted); margin-top: 14px; font-weight: 400; }
+  .face .hint { position: absolute; bottom: 16px; color: var(--muted); font-size: 11px; }
+  .nav { display: flex; gap: 10px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+  .btn { padding: 12px 18px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font-weight: 600; cursor: pointer; font-size: 14px; }
+  .btn:hover { border-color: var(--brand); }
+  .btn.primary { background: linear-gradient(135deg, var(--brand), var(--brand-2)); border-color: transparent; }
+  .btn.good { color: var(--good); border-color: rgba(52,211,153,0.4); }
+  .btn.bad { color: var(--bad); border-color: rgba(248,113,113,0.4); }
+  .progress { height: 8px; background: var(--panel-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: 16px 0; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--brand), var(--brand-2)); transition: width 0.3s; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+  @media (max-width: 600px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+  .stat-box { background: var(--panel-2); padding: 10px; border-radius: 10px; border: 1px solid var(--border); text-align: center; }
+  .stat-box .val { font-size: 20px; font-weight: 800; }
+  .stat-box .lab { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+  kbd { background: var(--panel-2); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; font-size: 11px; font-family: monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="title">
+      <div class="badge">AI</div>
+      <div>
+        <h1>AI Flashcards</h1>
+        <div class="sub">Click the card to flip. Use ←/→ to navigate.</div>
+      </div>
+    </div>
+    <div class="sub"><span id="counter">1 / 150</span></div>
+  </header>
+
+  <div class="toolbar">
+    <label class="sub">Filter:</label>
+    <select id="filterTopic">
+      <option value="all">All topics</option>
+    </select>
+    <button onclick="shuffleCards()">🔀 Shuffle</button>
+    <button onclick="resetProgress()">↺ Reset</button>
+    <button onclick="showKnownOnly()" id="knownBtn">Show only unknown</button>
+    <span class="stat" id="progressLabel">Known: 0 / 150</span>
+  </div>
+
+  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="card-stage">
+    <div class="card" id="card" onclick="flip()">
+      <div class="face front">
+        <div class="label">Term</div>
+        <div class="pillpill" id="topicFront">—</div>
+        <div class="content" id="frontText">Click to start</div>
+        <div class="hint">Click card to flip · ← → to navigate</div>
+      </div>
+      <div class="face back">
+        <div class="label">Definition</div>
+        <div class="pillpill" id="topicBack">—</div>
+        <div class="content" id="backText"></div>
+        <div class="small" id="extra"></div>
+        <div class="hint">Press <kbd>K</kbd> if known · <kbd>U</kbd> if unknown</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button class="btn" onclick="prev()">← Previous</button>
+    <div style="display:flex;gap:10px">
+      <button class="btn bad" onclick="mark('unknown')">✗ Unknown</button>
+      <button class="btn good" onclick="mark('known')">✓ Known</button>
+    </div>
+    <button class="btn primary" onclick="next()">Next →</button>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-box"><div class="val" id="knownCt">0</div><div class="lab">Known</div></div>
+    <div class="stat-box"><div class="val" id="unknownCt">0</div><div class="lab">Unknown</div></div>
+    <div class="stat-box"><div class="val" id="unseenCt">150</div><div class="lab">Unseen</div></div>
+    <div class="stat-box"><div class="val" id="totalCt">150</div><div class="lab">Total</div></div>
+  </div>
+
+</div>
+
+<script>
+const CARDS = [
+  // AI HISTORY & LANDSCAPE
+  { topic:"History", front:"Artificial Intelligence (AI)", back:"Computer systems that perform tasks requiring human-like intelligence — reasoning, perception, learning, decision-making.", extra:"Coined by John McCarthy in 1956." },
+  { topic:"History", front:"Dartmouth Conference (1956)", back:"The summer workshop where the term 'AI' was coined and the field was formally born.", extra:"Organized by McCarthy, Minsky, Rochester, and Shannon." },
+  { topic:"History", front:"Turing Test", back:"A 1950 proposal by Alan Turing: a machine is 'intelligent' if a human can't reliably tell it apart from another human in conversation.", extra:"Came before the term 'AI' even existed." },
+  { topic:"History", front:"AI Winter", back:"A period of reduced AI funding and interest after hype outpaced results. Two major winters: 1970s and late 1980s–90s.", extra:"Modern AI's boom started post-2012 with deep learning." },
+  { topic:"History", front:"Symbolic AI", back:"AI based on explicit rules, logic, and human-readable symbols (e.g., expert systems).", extra:"Also called 'GOFAI' — Good Old-Fashioned AI." },
+  { topic:"History", front:"Connectionist AI", back:"AI based on networks of simple units (neurons) that learn patterns from data — modern neural networks.", extra:"Inspired by the brain; dominant approach today." },
+  { topic:"History", front:"AlexNet (2012)", back:"The CNN that won ImageNet by a huge margin, igniting the deep learning revolution.", extra:"Created by Krizhevsky, Sutskever, and Hinton." },
+  { topic:"History", front:"AlphaGo (2016)", back:"DeepMind's RL system that defeated Go world champion Lee Sedol — a game long thought too complex for AI.", extra:"Combined deep learning with Monte Carlo tree search." },
+  { topic:"History", front:"Transformer paper (2017)", back:"'Attention Is All You Need' by Google researchers — introduced the architecture that powers today's LLMs.", extra:"Replaced recurrent networks for most NLP tasks." },
+
+  // ML FUNDAMENTALS
+  { topic:"ML Fundamentals", front:"Machine Learning (ML)", back:"Systems that learn patterns from data instead of being explicitly programmed.", extra:"Subset of AI; deep learning is a subset of ML." },
+  { topic:"ML Fundamentals", front:"Supervised Learning", back:"Learning from labeled input-output pairs. Like a student with an answer key.", extra:"Examples: classification, regression." },
+  { topic:"ML Fundamentals", front:"Unsupervised Learning", back:"Finding structure or patterns in data without labels. Like sorting socks without being told the categories.", extra:"Examples: clustering, PCA, anomaly detection." },
+  { topic:"ML Fundamentals", front:"Reinforcement Learning (RL)", back:"Learning through trial-and-error by receiving rewards or penalties from an environment.", extra:"Like training a dog with treats." },
+  { topic:"ML Fundamentals", front:"Semi-supervised learning", back:"Learning with a small amount of labeled data plus a lot of unlabeled data.", extra:"Useful when labeling is expensive." },
+  { topic:"ML Fundamentals", front:"Self-supervised learning", back:"The model creates its own labels from the data (e.g., predict the next word). Powers most LLMs.", extra:"Unlocked massive-scale pre-training." },
+  { topic:"ML Fundamentals", front:"Overfitting", back:"When a model memorizes training data but fails on new data. Like a student who memorizes practice tests but can't solve new problems.", extra:"Fix: more data, regularization, simpler model." },
+  { topic:"ML Fundamentals", front:"Underfitting", back:"When a model is too simple to capture the real pattern. Like trying to fit a curve with a straight line.", extra:"Fix: bigger model, more features, train longer." },
+  { topic:"ML Fundamentals", front:"Bias-Variance tradeoff", back:"Bias = error from being too simple (underfitting). Variance = error from being too sensitive (overfitting). Good models balance both.", extra:"The fundamental tension in ML." },
+  { topic:"ML Fundamentals", front:"Training / Validation / Test sets", back:"Train: where the model learns. Validation: where you tune hyperparameters. Test: held-out data to estimate real-world performance.", extra:"Never tune on the test set — that contaminates it." },
+  { topic:"ML Fundamentals", front:"Cross-validation", back:"Splitting data into k folds and training/testing k times to get a more reliable performance estimate.", extra:"Common: 5-fold or 10-fold CV." },
+  { topic:"ML Fundamentals", front:"Regularization", back:"Techniques that discourage overly complex models (L1, L2, dropout, early stopping). Like adding a 'simplicity tax'.", extra:"Combats overfitting." },
+  { topic:"ML Fundamentals", front:"Feature", back:"An individual measurable input to a model (e.g., age, pixel value, word).", extra:"Feature engineering = crafting useful inputs." },
+  { topic:"ML Fundamentals", front:"Label", back:"The 'right answer' or target value the supervised model is trying to predict.", extra:"Also called ground truth." },
+  { topic:"ML Fundamentals", front:"Loss function", back:"A formula that measures how wrong the model's predictions are. The model trains by minimizing it.", extra:"Examples: MSE (regression), cross-entropy (classification)." },
+  { topic:"ML Fundamentals", front:"Gradient Descent", back:"An optimization method: nudge parameters in the direction that decreases the loss, repeatedly. Like rolling downhill toward the valley.", extra:"Mini-batch SGD is the standard variant in DL." },
+  { topic:"ML Fundamentals", front:"Hyperparameter", back:"A setting you choose before training (learning rate, batch size, # of layers) — not learned by the model itself.", extra:"Tuned via search or experiments." },
+  { topic:"ML Fundamentals", front:"Precision / Recall / F1", back:"Precision = of items you flagged, how many are right. Recall = of items that should be flagged, how many did you catch. F1 = harmonic mean of both.", extra:"Crucial for imbalanced data." },
+  { topic:"ML Fundamentals", front:"Accuracy paradox", back:"On imbalanced data, high accuracy can hide a useless model. (E.g., 99% accuracy by always predicting 'no fraud'.)", extra:"Always check class-aware metrics." },
+  { topic:"ML Fundamentals", front:"Confusion matrix", back:"A grid of true positives, false positives, true negatives, false negatives — the source of most classification metrics.", extra:"Essential for diagnosing model errors." },
+  { topic:"ML Fundamentals", front:"Random Forest", back:"An ensemble of decision trees trained on random subsets of data (bagging). Votes are averaged.", extra:"Strong baseline for tabular data." },
+  { topic:"ML Fundamentals", front:"Gradient Boosting", back:"Ensemble that trains trees sequentially, each correcting errors of the previous. (XGBoost, LightGBM, CatBoost).", extra:"Often wins Kaggle tabular competitions." },
+  { topic:"ML Fundamentals", front:"K-Means clustering", back:"Unsupervised algorithm that groups data into k clusters by finding cluster centers iteratively.", extra:"Sensitive to k and to initial centers." },
+  { topic:"ML Fundamentals", front:"PCA", back:"Principal Component Analysis: reduces dimensions by finding directions of max variance. Compress without losing too much info.", extra:"Useful for visualization and noise reduction." },
+
+  // DEEP LEARNING
+  { topic:"Deep Learning", front:"Neural Network", back:"Layers of simple units ('neurons') that transform inputs into outputs by learning weights.", extra:"Loosely inspired by the brain." },
+  { topic:"Deep Learning", front:"Deep Learning", back:"Neural networks with many hidden layers — capable of learning complex hierarchical features automatically.", extra:"Requires lots of data and compute." },
+  { topic:"Deep Learning", front:"Activation function", back:"A non-linear function applied to each neuron's output (ReLU, sigmoid, GELU). Without it, deep nets collapse to linear models.", extra:"Non-linearity is the magic." },
+  { topic:"Deep Learning", front:"ReLU", back:"Rectified Linear Unit: output = max(0, x). The most common activation due to simplicity and good gradients.", extra:"Cheap to compute, effective." },
+  { topic:"Deep Learning", front:"Backpropagation", back:"Algorithm that computes gradients of the loss w.r.t. every weight by working backward through the network.", extra:"Makes gradient descent possible in deep nets." },
+  { topic:"Deep Learning", front:"Epoch", back:"One full pass through the training data.", extra:"Most models train for many epochs." },
+  { topic:"Deep Learning", front:"Batch / Mini-batch", back:"The subset of data processed per gradient update. Mini-batch (e.g., 32–512) is the modern default.", extra:"Balances speed and stability." },
+  { topic:"Deep Learning", front:"Learning rate", back:"How big a step gradient descent takes. Too high = unstable; too low = slow.", extra:"The most important hyperparameter to tune." },
+  { topic:"Deep Learning", front:"Optimizer", back:"The algorithm that updates weights (SGD, Adam, RMSProp). Adam is the go-to default.", extra:"Adam adapts learning rate per parameter." },
+  { topic:"Deep Learning", front:"Dropout", back:"Randomly turn off neurons during training to prevent over-reliance. Like training many smaller networks at once.", extra:"Regularization technique." },
+  { topic:"Deep Learning", front:"Batch Normalization", back:"Normalizes layer inputs across a batch to stabilize and speed up training.", extra:"Allows higher learning rates." },
+  { topic:"Deep Learning", front:"Vanishing Gradient", back:"In very deep networks, gradients shrink to near-zero through many layers, so early layers can't learn.", extra:"Fixed by ReLU, ResNets, and normalization." },
+  { topic:"Deep Learning", front:"Residual Connection (skip connection)", back:"A shortcut adding a layer's input to its output. Lets gradients flow easily in very deep networks.", extra:"Introduced in ResNet (2015)." },
+  { topic:"Deep Learning", front:"CNN (Convolutional NN)", back:"Network using convolutions to detect local patterns (edges → shapes → objects). Workhorse of computer vision.", extra:"Parameter-efficient for images." },
+  { topic:"Deep Learning", front:"RNN (Recurrent NN)", back:"Network with loops, processing sequences one element at a time while carrying a hidden state.", extra:"Mostly replaced by Transformers." },
+  { topic:"Deep Learning", front:"LSTM / GRU", back:"Specialized RNNs with 'gates' that help carry information over long sequences. Mitigates vanishing gradients.", extra:"Big breakthrough pre-Transformer era." },
+  { topic:"Deep Learning", front:"Transformer", back:"Architecture based on self-attention. Processes sequences in parallel and now dominates NLP, vision, and audio.", extra:"Powers GPT, BERT, Claude, Gemini." },
+  { topic:"Deep Learning", front:"Attention", back:"Mechanism where each output element looks at all input elements with learned weights, deciding what's relevant.", extra:"Replaces recurrence in Transformers." },
+  { topic:"Deep Learning", front:"Self-attention", back:"Each token in a sequence attends to every other token in the same sequence, capturing relationships.", extra:"Core of the Transformer." },
+  { topic:"Deep Learning", front:"Embedding", back:"A dense vector representing an item (word, image, user) so that similar items are close in vector space.", extra:"Foundations of modern NLP and recsys." },
+  { topic:"Deep Learning", front:"Autoencoder", back:"Network that compresses input to a small representation and reconstructs it. Used for compression, denoising, anomaly detection.", extra:"Encoder + bottleneck + decoder." },
+  { topic:"Deep Learning", front:"GAN", back:"Generative Adversarial Network: a Generator creates fakes; a Discriminator detects them. They train against each other.", extra:"Powered early photorealistic image generation." },
+  { topic:"Deep Learning", front:"Diffusion model", back:"Generative model that starts with noise and learns to gradually denoise it into a coherent image, video, or audio.", extra:"Powers DALL-E 3, Stable Diffusion, Midjourney." },
+  { topic:"Deep Learning", front:"Transfer learning", back:"Take a model pre-trained on a large dataset and fine-tune it on your smaller task. Saves data and compute.", extra:"Standard practice in modern DL." },
+  { topic:"Deep Learning", front:"Fine-tuning", back:"Continuing training of a pre-trained model on a specific task or domain.", extra:"Customizes a foundation model." },
+  { topic:"Deep Learning", front:"LoRA", back:"Low-Rank Adaptation: efficient fine-tuning by training only small additional matrices, leaving the base model frozen.", extra:"Cheap and modular." },
+
+  // NLP
+  { topic:"NLP", front:"NLP", back:"Natural Language Processing — the field of making computers understand and produce human language.", extra:"" },
+  { topic:"NLP", front:"Token", back:"The basic unit of text a model processes — often a subword (e.g., 'play' + 'ing').", extra:"Numbers, punctuation, even emojis can be tokens." },
+  { topic:"NLP", front:"Tokenization", back:"The process of splitting text into tokens (words, subwords, characters).", extra:"BPE, WordPiece, SentencePiece are common methods." },
+  { topic:"NLP", front:"Word embedding", back:"A vector for each word so similar meanings are close in space. (king − man + woman ≈ queen.)", extra:"Static (Word2Vec) or contextual (BERT)." },
+  { topic:"NLP", front:"Word2Vec", back:"An early algorithm for static word embeddings. Predicts a word from context (CBOW) or vice versa (skip-gram).", extra:"Same vector regardless of context." },
+  { topic:"NLP", front:"Contextual embedding", back:"Embedding that changes depending on surrounding words. 'Bank' (river) ≠ 'bank' (money).", extra:"From models like BERT, GPT." },
+  { topic:"NLP", front:"BERT", back:"Bidirectional Encoder. Pre-trained by masking tokens and predicting them. Great for understanding tasks.", extra:"Google, 2018." },
+  { topic:"NLP", front:"BPE (Byte Pair Encoding)", back:"Subword tokenization: starts from characters and iteratively merges the most common pairs.", extra:"Used by GPT and many others." },
+  { topic:"NLP", front:"Named Entity Recognition (NER)", back:"Identifying people, organizations, places, dates, etc., in text.", extra:"Classic NLP task." },
+  { topic:"NLP", front:"Sentiment analysis", back:"Classifying text by emotional tone (positive, negative, neutral).", extra:"Common business use." },
+  { topic:"NLP", front:"Stop words", back:"Very common words (the, a, of) often removed in classical NLP because they carry little meaning.", extra:"Less relevant in modern deep models." },
+  { topic:"NLP", front:"Stemming / Lemmatization", back:"Reducing words to a base form. Stemming chops endings; lemmatization uses dictionaries for proper roots.", extra:"Classical NLP preprocessing." },
+
+  // COMPUTER VISION
+  { topic:"Vision", front:"Image classification", back:"Assigning a class label to an entire image (e.g., 'cat' or 'dog').", extra:"The original deep learning win." },
+  { topic:"Vision", front:"Object detection", back:"Finding and labeling multiple objects in an image with bounding boxes.", extra:"YOLO, Faster R-CNN are well-known." },
+  { topic:"Vision", front:"Semantic segmentation", back:"Labeling every pixel of an image with a class (sky, road, person).", extra:"Pixel-level understanding." },
+  { topic:"Vision", front:"Instance segmentation", back:"Like semantic segmentation but also distinguishes individual object instances.", extra:"Mask R-CNN is the classic model." },
+  { topic:"Vision", front:"Convolution", back:"A small filter slid across an image to detect local patterns (edges, textures).", extra:"Building block of CNNs." },
+  { topic:"Vision", front:"Pooling", back:"Downsampling operation in CNNs (max pool, avg pool) — reduces resolution and adds invariance.", extra:"Compresses spatial information." },
+  { topic:"Vision", front:"Data augmentation", back:"Synthetic variations of training images (crops, flips, rotations, color jitter) to improve generalization.", extra:"Cheap way to expand a dataset." },
+  { topic:"Vision", front:"Vision Transformer (ViT)", back:"Treats an image as a sequence of patches and feeds them into a Transformer. Now state-of-the-art for many vision tasks.", extra:"Replaces convolutions in many setups." },
+  { topic:"Vision", front:"YOLO", back:"You Only Look Once — a family of fast, real-time object detectors that predict boxes in a single forward pass.", extra:"Used in self-driving, security cams." },
+  { topic:"Vision", front:"OCR", back:"Optical Character Recognition — extracting text from images or scanned documents.", extra:"Tesseract is a famous open-source OCR." },
+
+  // GENERATIVE AI & LLMs
+  { topic:"GenAI / LLMs", front:"LLM", back:"Large Language Model — a Transformer-based model trained on vast text to predict the next token.", extra:"Powers ChatGPT, Claude, Gemini, Llama." },
+  { topic:"GenAI / LLMs", front:"GPT", back:"Generative Pre-trained Transformer — an autoregressive LLM that generates text one token at a time.", extra:"OpenAI family." },
+  { topic:"GenAI / LLMs", front:"Pre-training", back:"Training a base model on huge amounts of general data to learn language and world knowledge.", extra:"Expensive — done once, used many times." },
+  { topic:"GenAI / LLMs", front:"Instruction tuning", back:"Fine-tuning an LLM on instruction-response pairs so it follows directions instead of just continuing text.", extra:"What turns GPT-3 into ChatGPT." },
+  { topic:"GenAI / LLMs", front:"RLHF", back:"Reinforcement Learning from Human Feedback — uses human preferences to train a reward model that guides the LLM.", extra:"Core alignment technique." },
+  { topic:"GenAI / LLMs", front:"Hallucination", back:"When an LLM produces confident, plausible-sounding output that is factually wrong or made up.", extra:"Fix: RAG, grounding, lower temperature, better prompts." },
+  { topic:"GenAI / LLMs", front:"Temperature", back:"Sampling parameter that controls randomness. Low = deterministic/factual; high = creative/random.", extra:"Range typically 0–1.5." },
+  { topic:"GenAI / LLMs", front:"Top-k / Top-p sampling", back:"Strategies to pick the next token: top-k keeps only the k most likely; top-p (nucleus) keeps tokens until cumulative probability ≥ p.", extra:"Reduce nonsense without going fully deterministic." },
+  { topic:"GenAI / LLMs", front:"Context window", back:"Max number of tokens an LLM can process in one call (prompt + response).", extra:"Ranges from ~8k to 1M+ in modern models." },
+  { topic:"GenAI / LLMs", front:"Foundation model", back:"A general-purpose model pre-trained at scale that can be adapted to many downstream tasks.", extra:"GPT-4, Claude, Gemini are foundation models." },
+  { topic:"GenAI / LLMs", front:"RAG", back:"Retrieval-Augmented Generation: retrieve relevant docs and include them in the prompt to ground the LLM in facts.", extra:"Reduces hallucinations and adds fresh knowledge." },
+  { topic:"GenAI / LLMs", front:"Embedding model", back:"A model that produces dense vector representations of text (or images) used for similarity search.", extra:"Backbone of RAG and semantic search." },
+  { topic:"GenAI / LLMs", front:"Vector database", back:"A database optimized for storing and querying vectors by similarity (e.g., Pinecone, Weaviate, pgvector).", extra:"Powers RAG pipelines." },
+  { topic:"GenAI / LLMs", front:"Constitutional AI", back:"Anthropic's alignment approach: train the model with a set of principles ('constitution') it critiques itself against.", extra:"Reduces need for human labels." },
+  { topic:"GenAI / LLMs", front:"Mixture of Experts (MoE)", back:"Architecture where only a few 'expert' sub-networks activate per token. Bigger total params, similar compute.", extra:"Used in Mixtral, GPT-4 (reportedly)." },
+  { topic:"GenAI / LLMs", front:"Quantization", back:"Reducing model precision (e.g., 16-bit → 8-bit or 4-bit) to shrink size and speed up inference.", extra:"Lets you run big models on small hardware." },
+  { topic:"GenAI / LLMs", front:"Distillation", back:"Training a smaller 'student' model to imitate a bigger 'teacher' model. Compresses capabilities into less compute.", extra:"How small chat models get smart." },
+  { topic:"GenAI / LLMs", front:"Multimodal model", back:"A model that handles multiple input/output types (text, image, audio, video).", extra:"GPT-4o, Claude, Gemini are multimodal." },
+  { topic:"GenAI / LLMs", front:"Diffusion model (gen-AI)", back:"Starts from noise and progressively denoises into a coherent image/video/audio.", extra:"Stable Diffusion, DALL-E 3, Sora." },
+  { topic:"GenAI / LLMs", front:"Latent space", back:"The compressed representation space inside a generative model where meaningful directions correspond to attributes.", extra:"Editing here = editing the output." },
+
+  // PROMPT ENGINEERING
+  { topic:"Prompting", front:"Prompt engineering", back:"The craft of writing instructions that get the best results from an LLM.", extra:"Mix of clarity, examples, structure, and roles." },
+  { topic:"Prompting", front:"Zero-shot prompting", back:"Asking the model with just instructions — no examples.", extra:"Quick but variable for novel tasks." },
+  { topic:"Prompting", front:"Few-shot prompting", back:"Including a small number of input-output examples in the prompt to teach the desired pattern.", extra:"Trades context tokens for accuracy." },
+  { topic:"Prompting", front:"Chain-of-Thought (CoT)", back:"Prompting strategy that asks the model to reason step-by-step before answering. Boosts accuracy on hard tasks.", extra:"Magic phrase: 'Let's think step by step.'" },
+  { topic:"Prompting", front:"System prompt", back:"A persistent instruction setting the model's role, tone, and rules — usually higher priority than user prompts.", extra:"Used to give the AI an identity." },
+  { topic:"Prompting", front:"Role prompting", back:"Telling the model to act as a specific persona ('you are an expert tutor').", extra:"Shapes tone and depth of answers." },
+  { topic:"Prompting", front:"Prompt injection", back:"Security vulnerability where untrusted input tries to override system instructions.", extra:"Defense: input filtering, separation, hardening." },
+  { topic:"Prompting", front:"Self-consistency", back:"Sample multiple chain-of-thought responses and pick the most common answer. Improves reasoning reliability.", extra:"Like polling several reasoning paths." },
+  { topic:"Prompting", front:"Output formatting", back:"Telling the model exactly how to structure its output (JSON, table, bullet list, length).", extra:"Critical for downstream automation." },
+
+  // AGENTS
+  { topic:"Agents", front:"AI Agent", back:"An AI system that perceives an environment and takes actions (often via tools) to achieve a goal.", extra:"LLM + tools + memory + planning." },
+  { topic:"Agents", front:"Tool use", back:"When an LLM calls external functions/APIs (search, code, database) and uses results in its next response.", extra:"Multiplies what agents can do." },
+  { topic:"Agents", front:"ReAct", back:"Reasoning + Acting — agents alternate 'thought → action → observation' steps.", extra:"Foundational agent pattern." },
+  { topic:"Agents", front:"Function calling", back:"Native LLM feature where the model returns structured JSON specifying a tool to invoke and its arguments.", extra:"Cleaner than parsing free text." },
+  { topic:"Agents", front:"MCP", back:"Model Context Protocol — open standard for connecting LLMs to tools and data sources, like USB for AI.", extra:"Introduced by Anthropic in 2024." },
+  { topic:"Agents", front:"Agent memory", back:"Short-term (context window) and long-term (vector DB, summaries) storage so an agent remembers past steps and users.", extra:"Stateful agents need both." },
+  { topic:"Agents", front:"Planner", back:"Component (often the LLM itself) that breaks a goal into sub-steps and orchestrates execution.", extra:"Plans can be static or dynamic." },
+  { topic:"Agents", front:"Multi-agent system", back:"Multiple specialized agents that coordinate to solve a task (researcher + writer + critic).", extra:"Powerful but harder to debug." },
+  { topic:"Agents", front:"Human-in-the-loop", back:"Inserting human approval at critical or high-risk steps (payments, deletions).", extra:"Standard safety practice for agents." },
+
+  // RL
+  { topic:"RL", front:"Agent (RL)", back:"The learner that chooses actions in an environment to maximize cumulative reward.", extra:"Could be a robot, game player, or recommender." },
+  { topic:"RL", front:"Environment", back:"Everything outside the agent — produces states and rewards in response to actions.", extra:"Real-world or simulated." },
+  { topic:"RL", front:"State", back:"A snapshot of the environment used by the agent to decide its next action.", extra:"In games: positions of all pieces." },
+  { topic:"RL", front:"Action", back:"A move the agent can make in the environment.", extra:"Discrete (move left) or continuous (steering angle)." },
+  { topic:"RL", front:"Reward", back:"Numeric feedback signal the agent receives after an action — positive for good, negative for bad.", extra:"Shapes the learned policy." },
+  { topic:"RL", front:"Policy", back:"The agent's strategy: a mapping from state to action.", extra:"Often a neural network in deep RL." },
+  { topic:"RL", front:"Q-learning", back:"Model-free RL algorithm that learns expected long-term reward Q(s, a) for each state-action pair.", extra:"DQN extends this with neural nets." },
+  { topic:"RL", front:"Exploration vs Exploitation", back:"Whether to try new actions (explore) or use known-good ones (exploit). RL must balance both.", extra:"Methods: ε-greedy, UCB." },
+  { topic:"RL", front:"Markov Decision Process (MDP)", back:"Mathematical framework for RL: states, actions, transitions, rewards, with the Markov property (future depends only on current state).", extra:"The standard RL setting." },
+
+  // MLOPS
+  { topic:"MLOps", front:"MLOps", back:"Practices for building, deploying, and maintaining ML systems reliably in production. Think DevOps for ML.", extra:"Covers data, models, infra, monitoring." },
+  { topic:"MLOps", front:"Model drift", back:"Performance degrades over time because data or relationships change.", extra:"Detect via monitoring + scheduled retraining." },
+  { topic:"MLOps", front:"Data drift", back:"The input distribution changes (e.g., new user demographics).", extra:"A type of model drift." },
+  { topic:"MLOps", front:"Concept drift", back:"The relationship between inputs and the target changes (rules of the game evolve).", extra:"Requires relabeling/new features." },
+  { topic:"MLOps", front:"Train-serving skew", back:"When features are computed differently in training vs production, causing mysterious performance drops.", extra:"Common production failure mode." },
+  { topic:"MLOps", front:"A/B testing (ML)", back:"Comparing model versions by serving them to user segments and measuring real metrics.", extra:"Catches issues offline tests miss." },
+  { topic:"MLOps", front:"Shadow deployment", back:"Running a new model in parallel without serving its predictions — to compare against production safely.", extra:"Safer than full rollout." },
+  { topic:"MLOps", front:"Feature store", back:"Centralized service that stores and serves features consistently in training and inference.", extra:"Reduces train-serving skew." },
+  { topic:"MLOps", front:"Model versioning", back:"Tracking models, data, and code together so any prediction can be reproduced.", extra:"Tools: MLflow, DVC, Weights & Biases." },
+  { topic:"MLOps", front:"Inference", back:"Using a trained model to make predictions on new data.", extra:"Optimized for low latency / high throughput." },
+
+  // ETHICS & SAFETY
+  { topic:"Ethics & Safety", front:"AI alignment", back:"The challenge of ensuring AI systems do what humans actually intend, not just what we literally said.", extra:"Both technical and societal." },
+  { topic:"Ethics & Safety", front:"AI bias", back:"When AI produces systematically unfair outcomes for certain groups, often inherited from biased data.", extra:"Mitigate: audit data, fairness metrics, balanced sampling." },
+  { topic:"Ethics & Safety", front:"Fairness", back:"The principle that AI shouldn't unfairly disadvantage groups. Multiple, sometimes conflicting definitions.", extra:"Demographic parity, equal opportunity, etc." },
+  { topic:"Ethics & Safety", front:"Explainability / Interpretability", back:"Understanding why a model made a decision. Critical for high-stakes uses (medical, legal, lending).", extra:"Tools: SHAP, LIME, attention viz." },
+  { topic:"Ethics & Safety", front:"Reward hacking", back:"Agent finds shortcut to maximize reward in unintended ways (e.g., gaming the metric).", extra:"Example of specification gaming." },
+  { topic:"Ethics & Safety", front:"Specification gaming", back:"AI literally satisfies the goal we wrote but violates the goal we meant.", extra:"Famous: boat-racing AI that spun in circles to collect points." },
+  { topic:"Ethics & Safety", front:"Differential privacy", back:"Mathematical guarantees that individual data points can't be recovered from the model's output.", extra:"Protects training data privacy." },
+  { topic:"Ethics & Safety", front:"EU AI Act", back:"First comprehensive AI regulation. Tiers AI by risk (unacceptable, high, limited, minimal) with corresponding rules.", extra:"Enacted 2024." },
+  { topic:"Ethics & Safety", front:"Responsible AI", back:"Umbrella term: developing AI that is safe, fair, transparent, accountable, and respects privacy.", extra:"Standard practice in mature ML orgs." },
+  { topic:"Ethics & Safety", front:"Red teaming", back:"Intentionally trying to make a model misbehave — find safety bugs before users do.", extra:"Standard pre-release practice for big LLMs." },
+  { topic:"Ethics & Safety", front:"Deepfake", back:"AI-generated synthetic media (image/audio/video) made to look real. Raises misinformation concerns.", extra:"Detection is an arms race." },
+
+  // CROSS-CUTTING / BONUS
+  { topic:"General", front:"Artificial General Intelligence (AGI)", back:"Hypothetical AI matching or exceeding human intelligence across all cognitive tasks. Doesn't exist yet.", extra:"Distinct from today's 'narrow' AI." },
+  { topic:"General", front:"Narrow AI", back:"AI specialized for specific tasks (image recognition, translation). Everything we have today.", extra:"Also called 'weak AI'." },
+  { topic:"General", front:"Generative AI", back:"AI that creates new content (text, image, audio, video, code) rather than just classifying or predicting.", extra:"Includes LLMs, diffusion models, GANs." },
+  { topic:"General", front:"Inference cost", back:"The compute/$ cost per call to a deployed model. Dominates LLM economics at scale.", extra:"Quantization and distillation reduce it." },
+  { topic:"General", front:"Throughput vs latency", back:"Throughput = total requests per second. Latency = time for one request. Different optimizations.", extra:"Streaming reduces perceived latency." },
+  { topic:"General", front:"Edge AI", back:"Running models on user devices (phones, IoT) instead of in the cloud. Better privacy, lower latency.", extra:"Drives quantization and small models." },
+  { topic:"General", front:"Synthetic data", back:"Artificially generated data used to augment or replace real data — especially when real data is scarce or sensitive.", extra:"Risk: drift from real distribution." },
+  { topic:"General", front:"Active learning", back:"Strategy to label only the most informative examples (highest uncertainty) to reduce labeling cost.", extra:"Smart sampling for ML." },
+  { topic:"General", front:"GPU vs TPU", back:"GPUs are general parallel processors (NVIDIA). TPUs are Google's custom ML chips. Both accelerate deep learning.", extra:"Most training uses GPUs today." },
+  { topic:"General", front:"FLOPS", back:"Floating-point operations per second — a measure of compute power.", extra:"Modern LLMs use millions of GPU-hours." },
+];
+
+// ========================= APP =========================
+const STORAGE = "ai-flashcards-v1";
+let order = CARDS.map((_, i) => i);
+let idx = 0;
+let knownSet = new Set();
+let unknownSet = new Set();
+let seenSet = new Set();
+let filter = "all";
+let knownOnly = false;
+
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORAGE) || "{}");
+    knownSet = new Set(s.known || []);
+    unknownSet = new Set(s.unknown || []);
+    seenSet = new Set(s.seen || []);
+  } catch(e) {}
+}
+function saveState() {
+  localStorage.setItem(STORAGE, JSON.stringify({
+    known:[...knownSet], unknown:[...unknownSet], seen:[...seenSet]
+  }));
+}
+
+function setupFilter() {
+  const sel = document.getElementById("filterTopic");
+  const topics = [...new Set(CARDS.map(c => c.topic))];
+  topics.forEach(t => {
+    const o = document.createElement("option");
+    o.value = t; o.textContent = t;
+    sel.appendChild(o);
+  });
+  sel.onchange = () => { filter = sel.value; applyFilter(); render(); };
+}
+
+function applyFilter() {
+  let arr = CARDS.map((_, i) => i);
+  if (filter !== "all") arr = arr.filter(i => CARDS[i].topic === filter);
+  if (knownOnly) arr = arr.filter(i => !knownSet.has(i));
+  order = arr.length ? arr : CARDS.map((_, i) => i);
+  idx = 0;
+}
+
+function shuffleCards() {
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  idx = 0; render();
+}
+
+function flip() { document.getElementById("card").classList.toggle("flipped"); }
+function next() {
+  document.getElementById("card").classList.remove("flipped");
+  idx = (idx + 1) % order.length;
+  render();
+}
+function prev() {
+  document.getElementById("card").classList.remove("flipped");
+  idx = (idx - 1 + order.length) % order.length;
+  render();
+}
+function mark(state) {
+  const i = order[idx];
+  seenSet.add(i);
+  if (state === "known") { knownSet.add(i); unknownSet.delete(i); }
+  else { unknownSet.add(i); knownSet.delete(i); }
+  saveState();
+  render();
+  setTimeout(next, 300);
+}
+function showKnownOnly() {
+  knownOnly = !knownOnly;
+  document.getElementById("knownBtn").textContent = knownOnly ? "Show all cards" : "Show only unknown";
+  applyFilter(); render();
+}
+function resetProgress() {
+  if (!confirm("Reset all progress?")) return;
+  knownSet.clear(); unknownSet.clear(); seenSet.clear();
+  saveState(); applyFilter(); render();
+}
+function render() {
+  const i = order[idx];
+  const c = CARDS[i];
+  document.getElementById("frontText").textContent = c.front;
+  document.getElementById("backText").textContent = c.back;
+  document.getElementById("extra").textContent = c.extra || "";
+  document.getElementById("topicFront").textContent = c.topic;
+  document.getElementById("topicBack").textContent = c.topic;
+  document.getElementById("counter").textContent = `${idx+1} / ${order.length}`;
+  const pct = ((idx+1)/order.length)*100;
+  document.getElementById("progressFill").style.width = pct + "%";
+  document.getElementById("knownCt").textContent = knownSet.size;
+  document.getElementById("unknownCt").textContent = unknownSet.size;
+  document.getElementById("unseenCt").textContent = CARDS.length - seenSet.size;
+  document.getElementById("totalCt").textContent = CARDS.length;
+  document.getElementById("progressLabel").textContent = `Known: ${knownSet.size} / ${CARDS.length}`;
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") next();
+  else if (e.key === "ArrowLeft") prev();
+  else if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); }
+  else if (e.key.toLowerCase() === "k") mark("known");
+  else if (e.key.toLowerCase() === "u") mark("unknown");
+});
+
+loadState();
+setupFilter();
+applyFilter();
+render();
+</script>
+</body>
+</html>
