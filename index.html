@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Learning Lab — Tony Banks</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #0b1020; color: #e8ecf6; line-height: 1.55; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 56px 22px 70px; }
+  .kicker { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #7aa7ff; font-weight: 600; }
+  h1 { font-size: clamp(32px, 5vw, 46px); margin: 10px 0 12px; letter-spacing: -.02em; }
+  p.lead { color: #aab4cc; font-size: 18px; max-width: 720px; margin: 0 0 34px; }
+  h2 { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: #8b96b0; margin: 36px 0 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  a.card { display: block; text-decoration: none; color: inherit; border: 1px solid #24315a; border-radius: 14px;
+    padding: 20px 20px 18px; background: #111a33; transition: border-color .15s, background .15s; }
+  a.card:hover { border-color: #4f7cff; background: #15203f; }
+  .t { font-weight: 700; font-size: 18px; margin-bottom: 6px; }
+  .d { color: #aab4cc; font-size: 15px; }
+  .m { margin-top: 12px; font-size: 13px; color: #7aa7ff; font-weight: 600; }
+  ul.files { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  ul.files a { display: inline-block; text-decoration: none; color: #e8ecf6; border: 1px solid #24315a; border-radius: 999px;
+    padding: 8px 14px; font-size: 14px; background: #111a33; }
+  ul.files a:hover { border-color: #4f7cff; }
+  footer { margin-top: 48px; color: #6f7b96; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">AI Learning Lab</div>
+  <h1>Study tools I built for my own AI learning</h1>
+  <p class="lead">Interactive pages and study materials I made while working through AI fundamentals:
+  a self-scored exam, flashcards, a 50-activity design and practice program, and a hands-on lab on
+  newer model architectures. Everything runs in the browser, with no sign-up.</p>
+
+  <h2>Interactive</h2>
+  <div class="grid">
+    <a class="card" href="ai-proficiency-exam.html">
+      <div class="t">AI Proficiency Exam</div>
+      <div class="d">Multiple-choice and true/false questions across AI history, machine learning, deep learning, LLMs, MLOps and ethics, with an explanation for every answer.</div>
+      <div class="m">100 questions</div>
+    </a>
+    <a class="card" href="ai-flashcards.html">
+      <div class="t">AI Flashcards</div>
+      <div class="d">Core terms and concepts by topic, from reinforcement learning to MLOps and AI safety.</div>
+      <div class="m">159 cards</div>
+    </a>
+    <a class="card" href="ai-open-program.html">
+      <div class="t">AI Open Program</div>
+      <div class="d">System-design cases, worked math puzzles, mini-projects, research tasks and discussion prompts, each with a rubric.</div>
+      <div class="m">50 activities</div>
+    </a>
+    <a class="card" href="liquid-mamba-lab.html">
+      <div class="t">Liquid AI &amp; Mamba Lab</div>
+      <div class="d">How liquid neural networks and state-space models differ from Transformers, with a memory simulator and an accelerator overview.</div>
+      <div class="m">Interactive lab</div>
+    </a>
+  </div>
+
+  <h2>Study materials</h2>
+  <ul class="files">
+    <li><a href="AI-Study-Guide.docx">Study guide (.docx)</a></li>
+    <li><a href="AI-Cheat-Sheet.pdf">Cheat sheet (.pdf)</a></li>
+    <li><a href="AI-Glossary.docx">Glossary (.docx)</a></li>
+    <li><a href="AI-Practice-Questions.docx">Practice questions (.docx)</a></li>
+    <li><a href="AI-Study-Slides.pptx">Study slides (.pptx)</a></li>
+  </ul>
+
+  <footer>Tony Banks · Co-Founder &amp; AI Technical Lead, Buldora</footer>
+</div>
+</body>
+</html>
